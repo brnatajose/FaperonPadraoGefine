@@ -1,0 +1,181 @@
+﻿.login-page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.login-left {
+    display: none; /* Escondido por padrão (mobile) */
+}
+
+.login-right {
+    width: 100%;
+    padding: 2rem 1.5rem;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.login-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00695c;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.login-description {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #f9f9f9;
+}
+
+.password-group {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #666;
+}
+
+.form-options {
+    text-align: right;
+    margin-bottom: 1.5rem;
+}
+
+.forgot-password {
+    font-size: 0.85rem;
+    color: #00695c;
+    text-decoration: none;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #00695c;
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+    .btn-login:hover {
+        background-color: #004d40;
+    }
+
+.validation-summary,
+.validation-message {
+    color: #d32f2f;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.logo-bottom {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+    .logo-bottom img {
+        max-width: 80px;
+        height: auto;
+        opacity: 0.8;
+    }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Media Queries para Desktop */
+@media (min-width: 768px) {
+    .login-container {
+        flex-direction: row;
+    }
+
+    .login-left {
+        display: block; /* Mostra apenas no desktop */
+        width: 50%;
+        background: url('/images/backgrounLogin.png') no-repeat center center;
+        background-size: cover;
+        min-height: 600px;
+    }
+
+    .login-right {
+        width: 50%;
+        padding: 3rem;
+    }
+
+    .login-image-section {
+        display: none; /* Não usa mais a tag img, usa background */
+    }
+}
+
+/* Ajustes para telas muito pequenas */
+@media (max-width: 400px) {
+    .login-page {
+        padding: 10px;
+    }
+
+    .login-right {
+        padding: 1.5rem 1rem;
+    }
+
+    .login-title {
+        font-size: 1.3rem;
+    }
+
+    .login-description {
+        font-size: 0.8rem;
+    }
+}

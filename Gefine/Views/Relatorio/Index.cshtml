@@ -1,0 +1,65 @@
+﻿@model List<Web.Controllers.RelatorioInfo>
+
+@{
+    ViewData["Title"] = "Relatórios Disponíveis";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="row mt-4">
+        @foreach (var relatorio in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@relatorio.Nome</h5>
+                        <p class="card-text">@relatorio.Descricao</p>
+
+                        <!-- Formulário para cada relatório -->
+                        <form asp-action="Gerar" method="post">
+                            <input type="hidden" name="nomeRelatorio" value="@relatorio.Endpoint" />
+
+                            <!-- Filtros específicos para cada relatório -->
+                            @if (relatorio.Endpoint == "usuarios-ativos")
+                            {
+                                <div class="mb-3">
+                                    <label class="form-label">Filtrar por Sindicato</label>
+                                    <select name="filtros[sindicatoId]" class="form-select">
+                                        <option value="">Todos os sindicatos</option>
+                                        @*  @foreach (var sindicato in ViewBag.Sindicatos)
+                                        {
+                                            <option value="@sindicato.Id">@sindicato.Nome</option>
+                                        } *@
+                                    </select>
+                                </div>
+                                <a class="btn btn-primary" asp-action="Csv">Gerar CSV</a>
+                            }
+                            else if (relatorio.Endpoint == "transacoes-recentes")
+                            {
+                                <div class="mb-3">
+                                    <label class="form-label">Data Início</label>
+                                    <input type="date" name="filtros[dataInicio]" class="form-control"
+                                           value="@DateTime.Now.AddDays(-30).ToString("yyyy-MM-dd")" />
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Gerar CSV
+                                </button>
+                            }
+
+                            
+                            <a class="btn btn-primary" asp-action="Pdf" target="_blank">Gerar PDF</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

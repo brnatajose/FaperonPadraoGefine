@@ -1,0 +1,15 @@
+﻿D:\Projetos\Faperon\Application\Contracts\IAssociadoService.cs
+D:\Projetos\Faperon\Application\Contracts\ILoginService.cs
+D:\Projetos\Faperon\Application\DTOs\Auth\LoginRequest.cs
+D:\Projetos\Faperon\Application\DTOs\Auth\LoginResponse.cs
+D:\Projetos\Faperon\Application\Extensions\ApplicationServiceExtensions.cs
+D:\Projetos\Faperon\Application\Extensions\RoleExtensions.cs
+D:\Projetos\Faperon\Application\Extensions\TipoUsuarioExtensions.cs
+D:\Projetos\Faperon\Application\Mappings\ProdutoMapping.cs
+D:\Projetos\Faperon\Application\Services\AssociadoService.cs
+D:\Projetos\Faperon\Application\Services\Auth\LoginService.cs
+D:\Projetos\Faperon\Application\Services\Auth\PasswordValidators\CustomPasswordValidator.cs
+D:\Projetos\Faperon\Application\Services\IProdutoRepository.cs
+D:\Projetos\Faperon\Application\Services\IProdutoService.cs
+D:\Projetos\Faperon\Application\Services\ProdutoService.cs
+D:\Projetos\Faperon\Application\Services\UserManagerService.cs

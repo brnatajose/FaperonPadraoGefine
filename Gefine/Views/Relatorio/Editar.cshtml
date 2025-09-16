@@ -1,0 +1,43 @@
+﻿@model Relatorio
+
+@{
+    ViewData["Title"] = Model.Id == Guid.Empty ? "Criar Relatório" : "Editar Relatório";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="@(Model.Id == Guid.Empty ? "Criar" : "Editar")">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Nome" class="control-label"></label>
+        <input asp-for="Nome" class="form-control" />
+        <span asp-validation-for="Nome" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Descricao" class="control-label"></label>
+        <textarea asp-for="Descricao" class="form-control"></textarea>
+        <span asp-validation-for="Descricao" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Formato" class="control-label"></label>
+        <select asp-for="Formato" asp-items="Html.GetEnumSelectList<FormatoRelatorio>()" class="form-control"></select>
+        <span asp-validation-for="Formato" class="text-danger"></span>
+    </div>
+
+    @await Html.PartialAsync("_ColunasEditor", Model.Colunas ?? new List<string>())
+
+    <div class="form-group">
+        <input type="submit" value="Salvar" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

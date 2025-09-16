@@ -1,0 +1,115 @@
+﻿@model Core.Entities.Sindicato
+
+@{
+    ViewData["Title"] = "Excluir Sindicato";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Calculate related entities counts
+    var associadosCount = Model.Associados?.Count ?? 0;
+    var colaboradoresCount = Model.Colaboradores?.Count ?? 0;
+    var contasBancariasCount = Model.ContasBancarias?.Count ?? 0;
+    var hasRelatedEntities = associadosCount > 0 || colaboradoresCount > 0 || contasBancariasCount > 0;
+}
+
+<div class="card shadow-lg">
+    <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">
+            <i class="fas fa-exclamation-triangle me-2"></i>Confirmar Exclusão
+        </h4>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-light btn-sm">
+            <i class="fas fa-times"></i> Cancelar
+        </a>
+    </div>
+
+    <div class="card-body">
+        <div class="alert alert-danger">
+            <h5 class="alert-heading"><i class="fas fa-skull-crossbones me-2"></i>Atenção!</h5>
+            <p class="mb-0">Esta ação irá remover permanentemente o sindicato e todos os dados associados. Esta operação não pode ser desfeita.</p>
+        </div>
+
+        <h5 class="mb-4">Você está prestes a excluir o seguinte sindicato:</h5>
+
+        <div class="row">
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Nome)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Nome)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.CNPJ)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.CNPJ)</dd>
+
+                    <dt class="col-sm-4">Data de Fundação</dt>
+                    <dd class="col-sm-8">@Model.DataFundacao.ToString("dd/MM/yyyy")</dd>
+                </dl>
+            </div>
+
+            <div class="col-md-6">
+                @if (!string.IsNullOrEmpty(Model.Logo))
+                {
+                    <div class="text-center mb-3">
+                        <img src="@Model.Logo" alt="Logo do Sindicato"
+                             class="img-thumbnail" style="max-width: 150px;" />
+                        <div class="small text-muted mt-1">Logo atual</div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (hasRelatedEntities)
+        {
+            <div class="alert alert-warning mt-4">
+                <h6 class="alert-heading"><i class="fas fa-database me-2"></i>Dados Relacionados</h6>
+                <p>Este sindicato possui registros vinculados que também serão removidos:</p>
+                <ul class="mb-0">
+                    @if (associadosCount > 0)
+                    {
+                        <li>@associadosCount associado(s)</li>
+                    }
+                    @if (colaboradoresCount > 0)
+                    {
+                        <li>@colaboradoresCount colaborador(es)</li>
+                    }
+                    @if (contasBancariasCount > 0)
+                    {
+                        <li>@contasBancariasCount conta(s) bancária(s)</li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+
+    <div class="card-footer bg-light">
+        <form asp-action="Delete" id="deleteForm">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="confirmCheck" required>
+                <label class="form-check-label" for="confirmCheck">
+                    Eu entendo que esta ação é irreversível e desejo prosseguir
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-danger" id="deleteButton" disabled>
+                <i class="fas fa-trash me-1"></i> Confirmar Exclusão Permanente
+            </button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Enable delete button only when checkbox is checked
+            $('#confirmCheck').change(function() {
+                $('#deleteButton').prop('disabled', !this.checked);
+            });
+
+            // Confirm before submit
+            $('#deleteForm').submit(function(e) {
+                if (!confirm('Tem certeza absoluta que deseja excluir este sindicato e todos os dados relacionados?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}

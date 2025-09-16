@@ -1,0 +1,37 @@
+﻿@using Core.Entities
+@model CategoriaArquivo
+
+@{
+    ViewData["Title"] = "Excluir Categoria";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Confirmar Exclusão</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="mb-3">Tem certeza de que deseja excluir a categoria abaixo?</h5>
+
+                    <div class="alert alert-warning">
+                        <strong>Categoria:</strong> @Model.Nome
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash-fill"></i> Excluir
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

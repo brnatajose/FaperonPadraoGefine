@@ -1,0 +1,29 @@
+﻿<div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+    <!-- Card Listar Usuários -->
+    <div class="col">
+        <div class="card h-100 border-primary shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-people-fill display-4 text-primary"></i>
+                <h5 class="card-title mt-3">Listar Usuários</h5>
+                <p class="card-text">Visualize e gerencie todos os usuários do sistema.</p>
+                <a href="@Url.Action("Index", "Account")" class="btn btn-outline-primary w-100">
+                    Acessar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Criar Usuário -->
+    <div class="col">
+        <div class="card h-100 border-success shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-person-plus-fill display-4 text-success"></i>
+                <h5 class="card-title mt-3">Criar Usuário</h5>
+                <p class="card-text">Cadastre novos usuários para acessar o sistema.</p>
+                <a href="@Url.Action("Register", "Account")" class="btn btn-outline-success w-100">
+                    Acessar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

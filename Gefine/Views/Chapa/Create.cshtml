@@ -1,0 +1,128 @@
+﻿@model Core.Entities.Chapa
+
+@{
+    ViewData["Title"] = "Cadastrar Chapa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">Cadastro de Chapa</h2>
+
+<hr />
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="NomeChapa" class="form-label"></label>
+            <input asp-for="NomeChapa" class="form-control" placeholder="Nome da Chapa" autofocus />
+            <span asp-validation-for="NomeChapa" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="DataEleicao" class="form-label"></label>
+            <input asp-for="DataEleicao" class="form-control" type="date" />
+            <span asp-validation-for="DataEleicao" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="DataPosse" class="form-label"></label>
+            <input asp-for="DataPosse" class="form-control" type="date" />
+            <span asp-validation-for="DataPosse" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="InicioMandato" class="form-label"></label>
+            <input asp-for="InicioMandato" class="form-control" type="date" />
+            <span asp-validation-for="InicioMandato" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="FimMandato" class="form-label"></label>
+            <input asp-for="FimMandato" class="form-control" type="date" />
+            <span asp-validation-for="FimMandato" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="SindicatoId" class="form-label">Sindicato</label>
+            <select asp-for="SindicatoId" class="form-select" asp-items="ViewBag.SindicatoId">
+                <option value="">-- Selecione um Sindicato --</option>
+            </select>
+            <span asp-validation-for="SindicatoId" class="text-danger"></span>
+        </div>
+    </div>
+    <h4 class="mt-4">Integrantes da Chapa</h4>
+    <div id="integrantesContainer">
+    </div>
+
+    <button type="button" class="btn btn-outline-success my-2" onclick="adicionarIntegrante()">Adicionar Integrante</button>
+
+
+    <div class="d-flex justify-content-between mt-4">
+        <a asp-action="Index" class="btn btn-secondary">Voltar à Lista</a>
+        <button type="submit" class="btn btn-primary">Salvar Chapa</button>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        let integranteIndex = 0;
+
+        function adicionarIntegrante() {
+            const container = document.getElementById('integrantesContainer');
+
+            const html = `
+                <div class="border rounded p-3 mb-3 integrante-item">
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <label for="Integrantes_${integranteIndex}__Nome">Nome</label>
+                            <input type="text" name="Integrantes[${integranteIndex}].Nome" class="form-control" required />
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <label for="Integrantes_${integranteIndex}__CPF">CPF</label>
+                            <input type="text" name="Integrantes[${integranteIndex}].CPF" class="form-control" required />
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <label for="Integrantes_${integranteIndex}__DataNascimento">Nascimento</label>
+                            <input type="date" name="Integrantes[${integranteIndex}].DataNascimento" class="form-control" required />
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label for="Integrantes_${integranteIndex}__Cargo">Cargo</label>
+                            <select name="Integrantes[${integranteIndex}].Cargo" class="form-select" required>
+                                <option value="">Selecione</option>
+                                <option value="Presidente">Presidente</option>
+                                <option value="VicePresidente">Vice-Presidente</option>
+                                <option value="SecretarioGeral">Secretário-Geral</option>
+                                <option value="Tesoureiro">Tesoureiro</option>
+                                <option value="Diretor">Diretor</option>
+                                <option value="Conselheiro">Conselheiro</option>
+                                <option value="Membro">Membro</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label for="Integrantes_${integranteIndex}__InscricaoEstadual">Inscrição Estadual</label>
+                            <input type="text" name="Integrantes[${integranteIndex}].InscricaoEstadual" class="form-control" />
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button type="button" class="btn btn-danger" onclick="removerIntegrante(this)">Remover</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.insertAdjacentHTML('beforeend', html);
+            integranteIndex++;
+        }
+
+        function removerIntegrante(button) {
+            const item = button.closest('.integrante-item');
+            item.remove();
+        }
+    </script>
+}
+

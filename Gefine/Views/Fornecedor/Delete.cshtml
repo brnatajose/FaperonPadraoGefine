@@ -1,0 +1,142 @@
+﻿@using Core.Enums
+@model Core.Entities.Fornecedor
+
+@{
+    ViewData["Title"] = "Excluir Fornecedor";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h2 class="mb-0">
+                <i class="bi bi-exclamation-triangle"></i> Confirmar Exclusão
+            </h2>
+        </div>
+        <div class="card-body">
+            <h3 class="text-danger mb-4">Tem certeza que deseja excluir este fornecedor?</h3>
+            <p class="text-muted">Esta ação não pode ser desfeita. Todos os dados relacionados serão permanentemente removidos.</p>
+
+            <div class="alert alert-warning">
+                <h5 class="alert-heading">
+                    <i class="bi bi-building"></i> @Model.Nome
+                </h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="fw-bold text-muted">Segmento</label>
+                            <p>@(string.IsNullOrEmpty(Model.Segmento) ? "Não informado" : Model.Segmento)</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="fw-bold text-muted">Data de Cadastro</label>
+                            <p>@Model.DataCadastro.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Observacoes))
+                {
+                    <div class="mb-3">
+                        <label class="fw-bold text-muted">Observações</label>
+                        <p>@Model.Observacoes</p>
+                    </div>
+                }
+            </div>
+
+            <!-- Seção de Endereço -->
+            @if (Model.Endereco != null)
+            {
+                <div class="card mb-3">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="bi bi-geo-alt"></i> Endereço
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            @Model.Endereco.Logradouro, @Model.Endereco.Numero
+                            @if (!string.IsNullOrEmpty(Model.Endereco.Complemento))
+                            {
+                                <span>- @Model.Endereco.Complemento</span>
+                            }
+                        </p>
+                        <p>@Model.Endereco.Bairro - @Model.Endereco.Cidade/@Model.Endereco.Estado</p>
+                        <p>CEP: @Model.Endereco.Cep</p>
+                    </div>
+                </div>
+            }
+
+            <!-- Seção de Contatos -->
+            @* @if (Model.Contatos != null && Model.Contatos.Any())
+            {
+                <div class="card mb-4">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="bi bi-telephone"></i> Contatos
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            @foreach (var contato in Model.Contatos)
+                            {
+                                <div class="col-md-6 mb-2">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 me-3">
+                                            <i class="@GetContatoIcon(contato.Tipo) text-muted"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold">@contato.Tipo</div>
+                                            <div>@contato.Valor</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            } *@
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Confirmar Exclusão
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        .card {
+            border-radius: 10px;
+        }
+
+        .card-header {
+            border-radius: 10px 10px 0 0 !important;
+        }
+    </style>
+}
+
+@functions {
+    string GetContatoIcon(TipoContato tipo)
+    {
+        return tipo switch
+        {
+            TipoContato.Email => "bi-envelope",
+            TipoContato.TelefoneFixo => "bi-telephone",
+            TipoContato.Celular => "bi-phone",
+            TipoContato.WhatsApp => "bi-whatsapp",
+            _ => "bi-person-lines-fill"
+        };
+    }
+}

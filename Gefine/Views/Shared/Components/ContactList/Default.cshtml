@@ -1,0 +1,42 @@
+﻿@using Core.Enums
+@using Core.Entities
+
+@model ContactListViewModel  
+
+<fieldset class="border p-3 mb-4 rounded">
+    <legend class="w-auto px-2">Contatos</legend>
+
+    <div id="contatos-container">
+        @for (var i = 0; i < Model.Contatos.Count; i++)
+        {
+            <div class="contato-item row mb-3 g-3 align-items-end">
+                <input type="hidden" asp-for="Contatos[i].Id" />
+                <input type="hidden" asp-for="Contatos[i].TipoEntidade" value="@Model.TipoEntidade" />
+
+                <div class="col-md-3">
+                    <label class="form-label">Tipo de Contato</label>
+                    <select asp-for="Contatos[i].Tipo" class="form-select"
+                            asp-items="Html.GetEnumSelectList<TipoContato>()"></select>
+                    <span asp-validation-for="Contatos[i].Tipo" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Valor</label>
+                    <input asp-for="Contatos[i].Valor" class="form-control" />
+                    <span asp-validation-for="Contatos[i].Valor" class="text-danger"></span>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Descrição</label>
+                    <input asp-for="Contatos[i].Descricao" class="form-control" />
+                    <span asp-validation-for="Contatos[i].Descricao" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-outline-danger btn-remover-contato">
+                        <i class="bi bi-trash"></i> Remover
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</fieldset>

@@ -1,0 +1,58 @@
+﻿@using Web.ViewModels
+@model LoginViewModel;
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_AccountLayout.cshtml";
+}
+
+<div class="login-page">
+    <div class="login-container">
+        <!-- Imagem apenas para desktop -->
+        <div class="login-left d-none d-md-block">
+            <div class="login-image-section">
+                <img src="/images/backgrounLogin.png" alt="Imagem FAPERON" class="login-image" />
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-box">
+                <h2 class="login-title">Seja bem vindo(a)</h2>
+                <p class="login-description">
+                    A FAPERON proporciona mudança de atitude do produtor e do trabalhador rural, que se desdobram para garantir alimento de boa qualidade aos brasileiros.
+                    Desperta a população do campo com ações de Formação Profissional Rural, Atividades de Promoção Social, Ensino Técnico de Nível Médio, presencial e a distância,
+                    e com um modelo inovador de Assistência Técnica e Gerencial.
+                </p>
+
+                <form asp-action="Login" method="post" class="login-form">
+                    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Email" class="sr-only">Email</label>
+                        <input asp-for="Email" class="form-control" placeholder="Usuário ou Email" autocomplete="username" />
+                        <span asp-validation-for="Email" class="validation-message"></span>
+                    </div>
+
+                    <div class="form-group password-group">
+                        <label asp-for="Password" class="sr-only">Senha</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Senha" autocomplete="current-password" />
+                        <span asp-validation-for="Password" class="validation-message"></span>
+                        <button type="button" class="toggle-password" aria-label="Mostrar senha">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                    </div>
+
+                    <div class="form-options">
+                        <a asp-controller="Account" asp-action="VerifyEmail" class="forgot-password">Esqueci minha senha</a>
+                    </div>
+
+                    <button type="submit" class="btn-login">ACESSAR</button>
+                </form>
+
+                <div class="logo-bottom">
+                    <img src="https://senar.trinidadti.com/328001118_855821342142458_1531714977508310615_n.jpg" alt="Logo SENAR" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,145 @@
+﻿@model IEnumerable<Core.Entities.Chapa>
+
+@{
+    ViewData["Title"] = "Chapas Registradas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">
+            <i class="bi bi-people-fill text-primary me-2"></i>Chapas Registradas
+        </h1>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Nova Chapa
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nome da Chapa</th>
+                                <th>Período</th>
+                                <th>Integrantes</th>
+                                <th>Sindicato</th>
+                                <th class="text-end">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-shrink-0 bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                <i class="bi bi-flag-fill"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                <strong>@item.NomeChapa</strong>
+                                                @if (item.DataEleicao.HasValue)
+                                                {
+                                                    <div class="text-muted small">Eleição: @item.DataEleicao?.ToString("dd/MM/yyyy")</div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (item.InicioMandato.HasValue || item.FimMandato.HasValue)
+                                        {
+                                            <span class="d-block">
+                                                @item.InicioMandato?.ToString("dd/MM/yyyy")
+                                                <i class="bi bi-arrow-right mx-1"></i>
+                                                @item.FimMandato?.ToString("dd/MM/yyyy")
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Período não definido</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.Integrantes?.Count > 0)
+                                        {
+                                            <span class="badge bg-primary bg-opacity-10 text-primary">
+                                                <i class="bi bi-people me-1"></i>@item.Integrantes.Count
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary bg-opacity-10 text-secondary">
+                                                Sem integrantes
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.Sindicato != null)
+                                        {
+                                            <span class="badge bg-info bg-opacity-10 text-info">@item.Sindicato.Nome</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary bg-opacity-10 text-secondary">Não vinculado</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" title="Detalhes">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary" title="Editar">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="Excluir">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-people text-muted" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3">Nenhuma chapa registrada</h4>
+                    <p class="text-muted">Comece registrando a primeira chapa</p>
+                    <a asp-action="Create" class="btn btn-primary mt-3">
+                        <i class="bi bi-plus-circle"></i> Registrar Chapa
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        .table-hover tbody tr:hover {
+            background-color: rgba(13, 110, 253, 0.05);
+        }
+
+        .card {
+            border-radius: 10px;
+            border: none;
+        }
+
+        .badge {
+            font-weight: normal;
+            padding: 0.35em 0.65em;
+        }
+
+        .font-monospace {
+            font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 0.875em;
+        }
+    </style>
+}

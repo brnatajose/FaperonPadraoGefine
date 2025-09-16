@@ -1,0 +1,216 @@
+﻿@using Core.Entities
+@model Sindicato
+
+@{
+    ViewData["Title"] = "Editar Sindicato";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="Nome" class="form-label">Nome</label>
+                <input asp-for="Nome" class="form-control" />
+                <span asp-validation-for="Nome" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ExtensaoBase" class="form-label">Extensão da Base</label>
+                <input asp-for="ExtensaoBase" class="form-control" />
+                <span asp-validation-for="ExtensaoBase" class="text-danger"></span>
+
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+
+            </div>
+            <div class="col-md-6">
+                <label asp-for="CNPJ" class="form-label">CNPJ</label>
+                <input asp-for="CNPJ" class="form-control" />
+                <span asp-validation-for="CNPJ" class="text-danger"></span>
+
+            </div>
+        </div>
+
+        <fieldset class="mb-4">
+            <legend>Endereço</legend>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <label asp-for="Endereco.Cep" class="form-label">CEP</label>
+                    <input asp-for="Endereco.Cep" class="form-control" id="cep" />
+                    <span asp-validation-for="Endereco.Cep" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Endereco.Logradouro" class="form-label">Logradouro</label>
+                    <input asp-for="Endereco.Logradouro" class="form-control" id="logradouro" />
+                    <span asp-validation-for="Endereco.Logradouro" class="text-danger"></span>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="Endereco.Bairro" class="form-label">Bairro</label>
+                    <input asp-for="Endereco.Bairro" class="form-control" id="bairro" />
+                    <span asp-validation-for="Endereco.Bairro" class="text-danger"></span>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="Endereco.Cidade" class="form-label">Cidade</label>
+                    <input asp-for="Endereco.Cidade" class="form-control" id="cidade" />
+                    <span asp-validation-for="Endereco.Cidade" class="text-danger"></span>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="Endereco.Estado" class="form-label">Estado</label>
+                    <input asp-for="Endereco.Estado" class="form-control" id="estado" />
+                    <span asp-validation-for="Endereco.Estado" class="text-danger"></span>
+                </div>
+                 <div class="col-md-2">
+                    <label asp-for="Endereco.Numero" class="form-label">Numero</label>
+                    <input asp-for="Endereco.Numero" class="form-control"  />
+                    <span asp-validation-for="Endereco.Numero" class="text-danger"></span>
+                </div>
+                <div class="col-md-10">
+                    <label asp-for="Endereco.Complemento" class="form-label">Complemento</label>
+                    <input asp-for="Endereco.Complemento" class="form-control"  />
+                    <span asp-validation-for="Endereco.Complemento" class="text-danger"></span>
+                </div>
+                
+            </div>
+        </fieldset>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label asp-for="DataFundacao" class="form-label">Data de Fundação</label>
+                <input asp-for="DataFundacao" type="date" class="form-control" />
+                <span asp-validation-for="DataFundacao" class="text-danger"></span>
+
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DataFiliacaoFederacao" class="form-label">Filiação à Federação</label>
+                <input asp-for="DataFiliacaoFederacao" type="date" class="form-control" />
+                <span asp-validation-for="DataFiliacaoFederacao" class="text-danger"></span>
+
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DataRegistroCartorio" class="form-label">Registro em Cartório</label>
+                <input asp-for="DataRegistroCartorio" type="date" class="form-control" />
+                <span asp-validation-for="DataRegistroCartorio" class="text-danger"></span>
+
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="NumeroRegistroMTE" class="form-label">Nº Registro MTE</label>
+                <input asp-for="NumeroRegistroMTE" class="form-control" />
+                <span asp-validation-for="NumeroRegistroMTE" class="text-danger"></span>
+
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DataRegistroMTE" class="form-label">Data Registro MTE</label>
+                <input asp-for="DataRegistroMTE" type="date" class="form-control" />
+                <span asp-validation-for="DataRegistroMTE" class="text-danger"></span>
+
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="Logo" class="form-label">URL da Logo</label>
+                <input asp-for="Logo" class="form-control" />
+                <small class="text-muted">Ou envie abaixo o arquivo da logo</small>
+            </div>
+            <div class="col-md-6">
+                <label for="LogoUpload" class="form-label">Upload da Logo</label>
+                <input type="file" name="LogoUpload" class="form-control" />
+            </div>
+            <span asp-validation-for="Logo" class="text-danger"></span>
+
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ChapaId" class="form-label">Chapa Eleita</label>
+            <select asp-for="ChapaId" asp-items="ViewBag.Chapas" class="form-select">
+                <option value="">Selecione uma chapa</option>
+            </select>
+            <span asp-validation-for="ChapaId" class="text-danger"></span>
+
+        </div>
+
+        <fieldset class="mb-4">
+            <legend>Contatos</legend>
+
+          @*   @if (Model.Contatos != null && Model.Contatos.Any())
+            {
+                <ul class="list-group mb-3">
+                    @foreach (var contato in Model.Contatos)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            @contato.Tipo - @contato.Valor
+                            <a asp-controller="Contatos" asp-action="Edit" asp-route-id="@contato.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="text-muted">Nenhum contato vinculado.</p>
+            } *@
+
+            <div class="d-flex gap-2">
+                <a asp-controller="Contatos" asp-action="Create" asp-route-sindicatoId="@Model.Id" class="btn btn-outline-success">
+                    <i class="bi bi-plus-circle"></i> Adicionar Contato
+                </a>
+                <a asp-controller="Contatos" asp-action="Index" class="btn btn-outline-secondary">
+                    Gerenciar Todos os Contatos
+                </a>
+            </div>
+        </fieldset>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+            <button type="submit" class="btn btn-success">Salvar Alterações</button>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.getElementById("cep").addEventListener("blur", function () {
+            var cep = document.getElementById("cep").value.replace(/\D/g, ''); // Remove caracteres não numéricos
+
+            if (cep.length === 8) {  // Verifica se o CEP tem 8 dígitos
+                var url = `https://viacep.com.br/ws/${cep}/json/`;
+
+                fetch(url)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (!data.erro) {
+                            document.getElementById("logradouro").value = data.logradouro;
+                            document.getElementById("bairro").value = data.bairro;
+                            document.getElementById("cidade").value = data.localidade;
+                            document.getElementById("estado").value = data.estado;
+
+                        } else {
+                            alert("CEP não encontrado.");
+                        }
+                    })
+                    .catch(error => {
+                        alert("Erro ao buscar o CEP.");
+                        console.error(error);
+                    });
+            } else {
+                alert("CEP inválido.");
+            }
+        });
+    </script>
+}
+    
+
+                    

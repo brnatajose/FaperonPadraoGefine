@@ -1,0 +1,435 @@
+﻿:root {
+    /* Cores principais */
+    --color-brand: #00604D;
+    --color-accent: #62B559;
+    --color-background: #F0F8EF;
+    --color-bg-content: #E4EBF2;
+    --color-surface-white: #ffffff;
+    /* Texto */
+    --color-text-dark: #18202B;
+    --color-text-medium: #232F40;
+    --color-text-light: #5A6981;
+    /* Bordas */
+    --color-border-dark: #5A6981;
+    --color-border-medium: #BFC6CF;
+    --color-border-light: #E3E9F0;
+    --color-border-extra-light: #E6E6E6;
+    /* Links */
+    --color-link: #0D6EFD;
+    /* Cores escuras personalizadas */
+    --color-dark-bg: #141D2A;
+    --color-dark-sidebar: #223040;
+    --color-dark-button: #171F2A;
+    --color-dark-button-hover: #1f2733;
+    --color-dark-card: #1E2A39;
+    --color-dark-card-hover: #2A3A4F;
+    --color-dark-menu-hover: #5B6A82;
+    --color-icon-light: #D0D8E1;
+    --color-icon-white: #ffffff;
+}
+
+/* ===== Base ===== */
+body {
+    background-color: var(--color-bg-content);
+}
+.alert {
+    margin-top: 1rem;
+    animation: fadeIn 0.3s;
+}
+/* Estilo para o tooltip */
+.tooltip {
+    pointer-events: none;
+}
+
+/* Opcional: estilo personalizado para o tooltip */
+.tooltip-inner {
+    background-color: #dc3545;
+    color: white;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.tooltip.bs-tooltip-top .arrow::before {
+    border-top-color: #dc3545;
+}
+
+/* Cursor de "não permitido" quando desabilitado */
+button[type="submit"]:disabled {
+    cursor: not-allowed;
+}
+@@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-dismissible .btn-close {
+    padding: 0.5rem;
+}
+
+/* ===== Layout: Header ===== */
+.bg-header {
+    background-color: var(--color-brand);
+    min-height: 85px;
+}
+
+/* ===== Layout: Barra Verde ===== */
+.bg-green-bar {
+    background-color: var(--color-accent);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+    .bg-green-bar .form-control {
+        background-color: rgba(255, 255, 255, 0.9);
+        border: none;
+    }
+
+    .bg-green-bar .btn-light {
+        background-color: var(--color-surface-white);
+        border: none;
+    }
+
+/* ===== Layout: Sidebar ===== */
+.sidebar {
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    transition: all 0.3s;
+    background-color: var(--color-background);
+}
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+/* Estilo escuro fixo da sidebar */
+.sidebar,
+.menu-container {
+    background-color: var(--color-dark-sidebar);
+}
+
+/* ===== Layout: Conteúdo Principal ===== */
+
+
+/* ===== Componentes: Botões Gerais ===== */
+.bg-dark-custom {
+    background-color: var(--color-dark-bg);
+}
+
+.btn-profile-config {
+    background-color: var(--color-dark-button);
+    color: var(--color-icon-white);
+    border: none;
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+    .btn-profile-config:hover {
+        background-color: var(--color-dark-button-hover);
+    }
+
+/* ===== Componentes: Botões do Dashboard ===== */
+.dashboard-sidebar-btn {
+    background-color: var(--color-dark-card);
+    border: none;
+    border-radius: 20px;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--color-icon-light);
+    transition: background-color 0.2s ease;
+}
+
+    .dashboard-sidebar-btn:hover {
+        background-color: var(--color-dark-card-hover);
+        color: var(--color-icon-white);
+    }
+
+/* ===== Componentes: Ícones ===== */
+.dashboard-sidebar-icon,
+.icon-custom {
+    font-size: 1.75rem;
+    color: var(--color-icon-light);
+}
+
+.icon-custom {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-icon-white);
+}
+
+/* ===== Componentes: Menu lateral ===== */
+.menu-container {
+    font-family: 'Segoe UI', sans-serif;
+    border-radius: 8px;
+}
+
+    .menu-container .menu-header {
+        background-color: var(--color-dark-sidebar);
+        color: var(--color-icon-white);
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+        .menu-container .menu-header:hover {
+            background-color: var(--color-dark-menu-hover);
+            color: var(--color-dark-button);
+        }
+
+        .menu-container .menu-header i {
+            background-color: var(--color-border-medium);
+            color: var(--color-dark-sidebar);
+            border-radius: 6px;
+            padding: 4px;
+            margin-left: 0.5rem;
+        }
+
+    .menu-container .submenu-list {
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    .menu-container .submenu-item {
+        background-color: transparent;
+    }
+
+    .menu-container .submenu-link {
+        padding: 0.5rem 1rem 0 2rem;
+        color: var(--color-border-medium);
+        text-decoration: none;
+        background-color: transparent;
+        transition: all 0.2s ease;
+    }
+
+        .menu-container .submenu-link:hover,
+        .menu-container .submenu-link.active {
+            background-color: var(--color-dark-menu-hover);
+            color: var(--color-dark-button);
+        }
+
+        .menu-container .submenu-link .submenu-icon {
+            background-color: var(--color-dark-menu-hover);
+            color: var(--color-dark-sidebar);
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+
+        .menu-container .submenu-link:hover .submenu-icon,
+        .menu-container .submenu-link.active .submenu-icon {
+            background-color: var(--color-dark-sidebar);
+            color: var(--color-dark-menu-hover);
+        }
+
+/* ===== Componentes: Dashboard Cards ===== */
+.dashboard-box {
+    background-color: var(--color-surface-white);
+    border-radius: 20px;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #4b4b4b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+    .dashboard-box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+.dashboard-image {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+
+/* ===== Responsividade ===== */
+@media (max-width: 991.98px) {
+    .sidebar {
+        position: fixed;
+        z-index: 1000;
+        transform: translateX(-100%);
+        width: 280px;
+    }
+
+    .bg-green-bar .col-md-4 {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+}
+
+
+
+
+
+
+/* CSS */
+.home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #004d3a;
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+    .home-button i {
+        font-size: 1.2rem;
+    }
+
+    .home-button:hover {
+        background-color: #4CAF50;
+        color: #004d3a;
+    }
+
+/* === Extra small (xs): <576px === */
+@media (max-width: 575.98px) {
+    .dashboard-btn {
+        min-height: 90px;
+        padding: 0.75rem !important;
+    }
+
+    .dashboard-icon {
+        font-size: 1.5rem;
+    }
+
+    .bg-green-bar .row {
+        flex-wrap: wrap;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .bg-green-bar .col-auto {
+        margin-bottom: 0.25rem;
+    }
+
+    .area-principal {
+        width: 100%;
+    }
+    .sidebar {
+        display: none;
+    }
+
+}
+
+/* === Small (sm): ≥576px to <768px === */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .btn-square {
+        aspect-ratio: unset;
+        height: auto;
+        padding: 1rem;
+    }
+    .sidebar {
+        display: none;
+    }
+
+
+    .area-principal {
+        width: 100%;
+    }
+}
+
+/* === Medium (md): ≥768px to <992px === */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .sidebar {
+        display: none;
+    }
+
+    .area-principal {
+        width: 100%;
+    }
+}
+
+/* === Large (lg): ≥992px to <1200px === */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .area-principal {
+        width: 83%;
+    }}
+
+/* === Extra large (xl): ≥1200px to <1400px === */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .area-principal {
+        width: 83%;
+    }}
+
+/* === Extra extra large (xxl): ≥1400px === */
+@media (min-width: 1400px) {
+    .area-principal {
+        width: 83%;
+    }}
+
+/* Estilos comuns para todas as páginas de erro */
+.error-container {
+    padding: 60px 15px;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.error-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.error-icon {
+    margin-bottom: 20px;
+}
+
+.error-title {
+    font-size: 5rem;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.error-subtitle {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    font-size: 1.2rem;
+    color: #6c757d;
+    margin-bottom: 30px;
+}
+
+.error-actions .btn {
+    min-width: 150px;
+    margin: 5px;
+}
+
+.error-debug {
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    text-align: left;
+}

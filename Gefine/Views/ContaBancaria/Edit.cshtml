@@ -1,0 +1,85 @@
+﻿@using Web.Helpers
+@model Core.Entities.ContaBancaria
+
+@{
+    ViewData["Title"] = (ViewContext.RouteData.Values["action"].ToString() == "Create" ? "Nova Conta Bancária" : "Editar Conta Bancária");
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var tipoContaOptions = EnumHelper.GetEnumSelectListWithDescriptions<Core.Enums.TipoConta>();
+}
+
+<div class="container-fluid px-4 py-3">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3">@ViewData["Title"]</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index">Contas Bancárias</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">@ViewContext.RouteData.Values["action"].ToString()</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <form asp-action="@ViewContext.RouteData.Values["action"].ToString()" id="contaForm">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                @if (ViewContext.RouteData.Values["action"].ToString() == "Edit")
+                {
+                    <input type="hidden" asp-for="Id" />
+                }
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Descricao" class="form-label required"></label>
+                        <input asp-for="Descricao" class="form-control" placeholder="Nome da Conta" />
+                        <span asp-validation-for="Descricao" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="TipoConta" class="form-label required"></label>
+                        <select asp-for="TipoConta" class="form-select" asp-items="tipoContaOptions">
+                            <option value="">-- Selecione o Tipo --</option>
+                        </select>
+                        <span asp-validation-for="TipoConta" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Banco" class="form-label required"></label>
+                        <input asp-for="Banco" class="form-control" placeholder="Nome do Banco" />
+                        <span asp-validation-for="Banco" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="Agencia" class="form-label required"></label>
+                        <input asp-for="Agencia" class="form-control" placeholder="Número da Agência" />
+                        <span asp-validation-for="Agencia" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="NumeroConta" class="form-label required"></label>
+                        <input asp-for="NumeroConta" class="form-control" placeholder="Número da Conta" />
+                        <span asp-validation-for="NumeroConta" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i> Voltar
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i> Salvar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

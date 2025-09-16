@@ -1,0 +1,147 @@
+﻿@using Core.Enums
+@model Core.Entities.Contato
+
+@{
+    ViewData["Title"] = "Editar Contato";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>
+        <i class="bi bi-telephone text-primary me-2"></i>Editar Contato
+    </h2>
+    <hr />
+
+    <form asp-action="Edit" class="needs-validation" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i> Informações do Contato
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Tipo" class="form-label">* Tipo de Contato</label>
+                        <select asp-for="Tipo" class="form-select" required
+                                asp-items="Html.GetEnumSelectList<TipoContato>()">
+                        </select>
+                        <span asp-validation-for="Tipo" class="text-danger"></span>
+                        <div class="invalid-feedback">Por favor, selecione o tipo de contato.</div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Valor" class="form-label">* Valor</label>
+                        <input asp-for="Valor" class="form-control" required />
+                        <span asp-validation-for="Valor" class="text-danger"></span>
+                        <div class="invalid-feedback">Por favor, informe o valor do contato.</div>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label asp-for="Descricao" class="form-label">Descrição</label>
+                        <textarea asp-for="Descricao" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Descricao" class="text-danger"></span>
+                        <small class="form-text text-muted">Informações adicionais sobre este contato (opcional)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Voltar
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i> Salvar Alterações
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Validação do formulário
+        (function () {
+            'use strict'
+
+            var forms = document.querySelectorAll('.needs-validation')
+
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+
+        // Máscaras dinâmicas conforme o tipo de contato
+        $(document).ready(function() {
+            // Aplica máscara inicial baseada no tipo selecionado
+            aplicarMascara($('#Tipo').val());
+
+            // Atualiza máscara quando o tipo muda
+            $('#Tipo').change(function() {
+                aplicarMascara($(this).val());
+            });
+
+            function aplicarMascara(tipoContato) {
+                var inputValor = $('#Valor');
+
+                // Remove todas as máscaras primeiro
+                inputValor.unmask();
+
+                // Aplica máscara conforme o tipo
+                switch(parseInt(tipoContato)) {
+                    case @((int)TipoContato.TelefoneFixo):
+                    case @((int)TipoContato.Celular):
+                        inputValor.mask('(00) 0000-00009');
+                        break;
+                    case @((int)TipoContato.WhatsApp):
+                        inputValor.mask('(00) 00000-0009');
+                        break;
+                    case @((int)TipoContato.Email):
+                        // Não aplica máscara para email
+                        break;
+                    default:
+                        // Não aplica máscara para outros tipos
+                        break;
+                }
+            }
+        });
+                // Adicione isso dentro do $(document).ready()
+
+        $('form').submit(function() {
+            var tipo = $('#Tipo').val();
+            var valor = $('#Valor').val().replace(/\D/g, '');
+
+            switch(parseInt(tipo)) {
+                case @((int)TipoContato.TelefoneFixo):
+                    if (valor.length !== 10 && valor.length !== 11) {
+                        alert('Telefone deve ter 10 ou 11 dígitos');
+                        return false;
+                    }
+                    break;
+                case @((int)TipoContato.Celular):
+                case @((int)TipoContato.WhatsApp):
+                    if (valor.length !== 11) {
+                        alert('Celular deve ter 11 dígitos');
+                        return false;
+                    }
+                    break;
+
+            }
+        });
+    </script>
+}

@@ -1,0 +1,108 @@
+﻿@using Core.Enums
+@model Core.Entities.Contato
+
+@{
+    ViewData["Title"] = "Detalhes do Contato";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">
+            <i class="@GetContatoIcon(Model.Tipo) text-primary me-2"></i>@GetTipoContatoDescription(Model.Tipo)
+        </h2>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary me-2">
+                <i class="bi bi-pencil"></i> Editar
+            </a>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Voltar
+            </a>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-info-circle"></i> Informações do Contato
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="fw-bold text-muted">Tipo</label>
+                        <p class="fs-5">
+                            <span class="badge bg-primary bg-opacity-10 text-primary">
+                                <i class="@GetContatoIcon(Model.Tipo) me-1"></i>
+                                @GetTipoContatoDescription(Model.Tipo)
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="fw-bold text-muted">Valor</label>
+                        <p class="fs-5">
+                            <a href="@GetContatoLink(Model)" class="text-decoration-none">
+                                @Model.Valor
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        .card {
+            border-radius: 10px;
+        }
+
+        .card-header {
+            border-radius: 10px 10px 0 0 !important;
+        }
+
+        .fs-5 {
+            font-size: 1.1rem !important;
+        }
+    </style>
+}
+
+@functions {
+    string GetContatoIcon(TipoContato tipo)
+    {
+        return tipo switch
+        {
+            TipoContato.TelefoneFixo => "bi-telephone",
+            TipoContato.Celular => "bi-phone",
+            TipoContato.WhatsApp => "bi-whatsapp",
+            TipoContato.Email => "bi-envelope",
+            _ => "bi-person-lines-fill"
+        };
+    }
+
+    string GetTipoContatoDescription(TipoContato tipo)
+    {
+        var field = tipo.GetType().GetField(tipo.ToString());
+        var attribute = (System.ComponentModel.DescriptionAttribute)Attribute.GetCustomAttribute(field, typeof(System.ComponentModel.DescriptionAttribute));
+        return attribute?.Description ?? tipo.ToString();
+    }
+
+    string GetContatoLink(Core.Entities.Contato contato)
+    {
+        var valor = contato.Valor.Replace(" ", "").Replace("-", "").Replace("(", "").Replace(")", "");
+
+        return contato.Tipo switch
+        {
+            TipoContato.Email => $"mailto:{valor}",
+            TipoContato.TelefoneFixo or TipoContato.Celular => $"tel:{valor}",
+            TipoContato.WhatsApp => $"https://wa.me/{valor}",
+            _ => "#"
+        };
+    }
+}

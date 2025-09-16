@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Painel de Administração";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4 text-center">Painel de Administração</h2>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+
+    <div class="col">
+        <div class="card h-100 border-success shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-person-badge-fill display-4 text-success"></i>
+                <h5 class="card-title mt-3">Lista de associados</h5>
+                <p class="card-text">Adicione um novo associado a um sindicato.</p>
+                <a href="@Url.Action("Index", "Associado")" class="btn btn-outline-success w-100">
+                    Acessar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card h-100 border-warning shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-box-seam display-4 text-warning"></i>
+                <h5 class="card-title mt-3">Lista de Produtos </h5>
+                <p class="card-text">Registre produtos agrícolas produzidos nas propriedades rurais.</p>
+                <a href="@Url.Action("Index", "Produto")" class="btn btn-outline-warning w-100">
+                    Acessar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card h-100 border-info shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-truck display-4 text-info"></i>
+                <h5 class="card-title mt-3">Lista de Fornecedores</h5>
+                <p class="card-text">Registre fornecedores e dados de contato.</p>
+                <a href="@Url.Action("Index", "Fornecedor")" class="btn btn-outline-info w-100">
+                    Acessar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card h-100 border-secondary shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-telephone-forward-fill display-4 text-secondary"></i>
+                <h5 class="card-title mt-3">Lista de Contatos</h5>
+                <p class="card-text">Inclua dados de contato para associados ou fornecedores.</p>
+                <a href="@Url.Action("Index", "Contato")" class="btn btn-outline-secondary w-100">
+                    Acessar
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 border-danger shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-building-fill-gear display-4 text-danger"></i>
+                <h5 class="card-title mt-3">Gerenciar Sindicato(s)</h5>
+                <p class="card-text">Altere e atualize dados do(s) sindicato(s).</p>
+                <a href="@Url.Action("Index", "Sindicato")" class="btn btn-outline-danger w-100">
+                    Acessar
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>

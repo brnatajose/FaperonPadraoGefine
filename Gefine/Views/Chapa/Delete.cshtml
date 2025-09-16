@@ -1,0 +1,123 @@
+﻿@using Web.Helpers
+@model Core.Entities.Chapa
+
+@{
+    ViewData["Title"] = "Excluir Chapa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4 py-3">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3">Excluir Chapa</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index">Chapas</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Excluir</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Atenção!</h5>
+                <p class="mb-0">Você está prestes a excluir permanentemente esta chapa e todos os seus integrantes. Esta ação não pode ser desfeita.</p>
+            </div>
+
+            <h4 class="mt-4 mb-3">Detalhes da Chapa</h4>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NomeChapa)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.NomeChapa)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Sindicato)</dt>
+                        <dd class="col-sm-8">@Model.Sindicato?.Nome (@Model.Sindicato?.CNPJ)</dd>
+                    </dl>
+                </div>
+
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.DataEleicao)</dt>
+                        <dd class="col-sm-8">@Model.DataEleicao?.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.DataPosse)</dt>
+                        <dd class="col-sm-8">@Model.DataPosse?.ToString("dd/MM/yyyy")</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.InicioMandato)</dt>
+                        <dd class="col-sm-8">@Model.InicioMandato?.ToString("dd/MM/yyyy")</dd>
+                    </dl>
+                </div>
+
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FimMandato)</dt>
+                        <dd class="col-sm-8">@Model.FimMandato?.ToString("dd/MM/yyyy")</dd>
+                    </dl>
+                </div>
+            </div>
+
+            @if (Model.Integrantes != null && Model.Integrantes.Any())
+            {
+                <h5 class="mt-4 mb-3">Integrantes (@Model.Integrantes.Count)</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Cargo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var integrante in Model.Integrantes.OrderBy(i => i.Nome))
+                            {
+                                <tr>
+                                    <td>@integrante.Nome</td>
+                                    <td>@integrante.CPF</td>
+                                    <td>@EnumHelper.GetEnumDescription(integrante.Cargo)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i> Voltar
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash-alt me-1"></i> Confirmar Exclusão
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        dt {
+            font-weight: 500;
+            color: #6c757d;
+        }
+
+        .card {
+            border-radius: 0.5rem;
+        }
+    </style>
+}

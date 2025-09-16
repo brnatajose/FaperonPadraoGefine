@@ -1,0 +1,284 @@
+﻿@using Core.Enums
+@model Web.ViewModels.FornecedorViewModel
+
+@{
+    ViewData["Title"] = "Editar Fornecedor";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Editar Fornecedor</h2>
+    <hr />
+
+    <form asp-action="Edit" method="post" class="needs-validation" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <input type="hidden" asp-for="Id" />
+                <input type="hidden" id="contatos-index" value="@(Model.Contatos?.Count > 0 ? Model.Contatos.Count : 0)" />
+
+        <!-- Seção de Informações Básicas -->
+        <fieldset class="border p-3 mb-4 rounded">
+            <legend class="w-auto px-2">Informações Básicas</legend>
+
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <label asp-for="Nome" class="form-label">* Nome do Fornecedor</label>
+                    <input asp-for="Nome" class="form-control" required />
+                    <span asp-validation-for="Nome" class="text-danger"></span>
+                    <div class="invalid-feedback">Por favor, informe o nome do fornecedor.</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Segmento" class="form-label">Segmento</label>
+                    <input asp-for="Segmento" class="form-control" />
+                    <span asp-validation-for="Segmento" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Observacoes" class="form-label">Observações</label>
+                <textarea asp-for="Observacoes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Observacoes" class="text-danger"></span>
+            </div>
+        </fieldset>
+
+        <!-- Seção de Endereço -->
+        <fieldset class="border p-3 mb-4 rounded">
+            <legend class="w-auto px-2">Endereço</legend>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Endereco.Cep" class="form-label">CEP</label>
+                    <div class="input-group">
+                        <input asp-for="Endereco.Cep" id="cep" class="form-control cep-mask"
+                               placeholder="00000-000" />
+                        <button type="button" id="btn-buscar-cep" class="btn btn-outline-secondary">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Endereco.Cep" class="text-danger"></span>
+                    <div class="invalid-feedback">Informe um CEP válido</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Endereco.Logradouro" class="form-label">* Logradouro</label>
+                    <input asp-for="Endereco.Logradouro" id="logradouro" class="form-control" required />
+                    <span asp-validation-for="Endereco.Logradouro" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-2 mb-3">
+                    <label asp-for="Endereco.Numero" class="form-label">* Número</label>
+                    <input asp-for="Endereco.Numero" class="form-control" required />
+                    <span asp-validation-for="Endereco.Numero" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Endereco.Complemento" class="form-label">Complemento</label>
+                    <input asp-for="Endereco.Complemento" class="form-control" />
+                    <span asp-validation-for="Endereco.Complemento" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Endereco.Bairro" class="form-label">* Bairro</label>
+                    <input asp-for="Endereco.Bairro" id="bairro" class="form-control" required />
+                    <span asp-validation-for="Endereco.Bairro" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Endereco.Cidade" class="form-label">* Cidade</label>
+                    <input asp-for="Endereco.Cidade" id="cidade" class="form-control" required />
+                    <span asp-validation-for="Endereco.Cidade" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-2 mb-3">
+                    <label asp-for="Endereco.Estado" class="form-label">* Estado</label>
+                    <input asp-for="Endereco.Estado" id="estado" class="form-control" maxlength="2" required />
+                    <span asp-validation-for="Endereco.Estado" class="text-danger"></span>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Seção de Contatos -->
+        <fieldset class="border p-3 mb-4 rounded">
+            <legend class="w-auto px-2">Contatos</legend>
+
+            <div id="contatos-container">
+                @for (var i = 0; i < Model.Contatos.Count; i++)
+                {
+                    <div class="contato-item row mb-3 g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label">Tipo de Contato</label>
+                            <select asp-for="Contatos[i].Tipo" class="form-select"
+                                    asp-items="Html.GetEnumSelectList<TipoContato>()"></select>
+                            <span asp-validation-for="Contatos[i].Tipo" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Valor</label>
+                            <input asp-for="Contatos[i].Valor" class="form-control" />
+                            <span asp-validation-for="Contatos[i].Valor" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Descrição</label>
+                            <input asp-for="Contatos[i].Descricao" class="form-control" />
+                            <span asp-validation-for="Contatos[i].Descricao" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-outline-danger btn-remover-contato">
+                                <i class="bi bi-trash"></i> Remover
+                            </button>
+                        </div>
+                        <input type="hidden" asp-for="Contatos[i].Id" />
+                    </div>
+                }
+            </div>
+
+            <div class="text-end mt-3">
+                <button type="button" id="btn-adicionar-contato" class="btn btn-outline-primary">
+                    <i class="bi bi-plus-circle"></i> Adicionar Contato
+                </button>
+            </div>
+        </fieldset>
+
+        <!-- Botões de Ação -->
+        <div class="d-flex justify-content-between mt-4">
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Voltar
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i> Salvar Alterações
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        .contato-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #0d6efd;
+        }
+
+        fieldset {
+            background-color: #f8fafc;
+        }
+
+        .invalid-feedback {
+            display: none;
+        }
+
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .was-validated .form-control:invalid ~ .text-danger {
+            display: block;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            'use strict';
+
+            let forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+
+            $('.cep-mask').inputmask('99999-999');
+
+            $('#btn-adicionar-contato').click(function () {
+                var index = $('#contatos-container .contato-item').length;
+                $.get('@Url.Action("GetContatoTemplate", "Fornecedor")', { index: index })
+                    .done(function (data) {
+                        $('#contatos-container').append(data);
+                        $('html, body').animate({
+                            scrollTop: $('#contatos-container .contato-item').last().offset().top - 100
+                        }, 500);
+                    });
+            });
+
+            $(document).on('click', '.btn-remover-contato', function () {
+                $(this).closest('.contato-item').remove();
+
+                $('#contatos-container .contato-item').each(function (i) {
+                    $(this).find('select, input').each(function () {
+                        var name = $(this).attr('name');
+                        if (name) {
+                            var newName = name.replace(/\[\d+\]/, `[${i}]`);
+                            $(this).attr('name', newName);
+                        }
+                    });
+                });
+            });
+
+            function buscarCEP() {
+                var cep = $('#cep').val().replace(/\D/g, '');
+                if (cep.length !== 8) {
+                    showAlert('CEP inválido. Deve conter 8 dígitos.', 'danger');
+                    $('#cep').addClass('is-invalid');
+                    return;
+                }
+
+                $('#btn-buscar-cep').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Buscando...').prop('disabled', true);
+
+                fetch(`https://viacep.com.br/ws/${cep}/json/`)
+                    .then(response => {
+                        if (!response.ok) throw new Error('Erro na requisição');
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.erro) throw new Error('CEP não encontrado');
+
+                        $('#logradouro').val(data.logradouro || '').trigger('change');
+                        $('#bairro').val(data.bairro || '').trigger('change');
+                        $('#cidade').val(data.localidade || '').trigger('change');
+                        $('#estado').val(data.uf || '').trigger('change');
+                        $('#cep').removeClass('is-invalid').addClass('is-valid');
+                        $('#Endereco_Numero').focus();
+
+                        showAlert('CEP encontrado com sucesso!', 'success');
+                    })
+                    .catch(error => {
+                        console.error('Erro ao buscar CEP:', error);
+                        $('#cep').addClass('is-invalid');
+                        showAlert(error.message || 'Erro ao buscar CEP', 'danger');
+                    })
+                    .finally(() => {
+                        $('#btn-buscar-cep').html('<i class="bi bi-search"></i> Buscar CEP').prop('disabled', false);
+                    });
+            }
+
+            $('#cep').on('blur', buscarCEP);
+            $('#btn-buscar-cep').on('click', buscarCEP);
+
+            function showAlert(message, type) {
+                $('.cep-alert').remove();
+                var alertHtml = `
+                    <div class="alert alert-${type} mt-2 cep-alert alert-dismissible fade show">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>`;
+                $('#cep').closest('.row').after(alertHtml);
+                setTimeout(() => { $('.cep-alert').alert('close'); }, 5000);
+            }
+
+            $('#cep').on('input', function () {
+                $(this).removeClass('is-invalid is-valid');
+            });
+        });
+    </script>
+}

@@ -1,0 +1,46 @@
+﻿@using Web.ViewModels
+@model List<MenuViewModel>
+
+<div class="menu-container">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var menu in Model)
+        {
+            var collapseId = $"collapse{menu.Nome.Replace(" ", "")}";
+            <div class="mb-2">
+                <button class="menu-header d-flex justify-content-between align-items-center w-100"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#@collapseId"
+                        aria-expanded="false"
+                        aria-controls="@collapseId">
+                    <span class="menu-title">@menu.Nome</span>
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+
+                <div class="collapse" id="@collapseId">
+                    <ul class="submenu-list mt-2">
+                        @foreach (var item in menu.Itens)
+                        {
+                            var url = Url.Action(item.Action, item.Controller, new { area = item.Area });
+
+                            <li class="submenu-item">
+                                <a href="@url" class="submenu-link d-flex justify-content-between align-items-center">
+                                    <span>@item.Nome</span>
+                                    <span class="submenu-icon">
+                                        <i class="bi bi-chevron-right"></i>
+                                    </span>
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info">Nenhum menu disponível no momento.</div>
+    }
+</div>

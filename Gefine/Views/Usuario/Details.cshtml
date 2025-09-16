@@ -1,0 +1,117 @@
+﻿@using Core.Entities
+@model Sindicato
+
+@{
+    ViewData["Title"] = "Detalhes do Sindicato";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">@ViewData["Title"] - @Model.Nome</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <!-- Card para informações básicas -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i> Informações Básicas</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li class="list-group-item"><strong>Nome:</strong> @Model.Nome</li>
+                        <li class="list-group-item">
+                            <strong>Endereço:</strong>
+                            @(Model.Endereco != null
+                                ? $"{Model.Endereco.Logradouro}, {Model.Endereco.Bairro}, {Model.Endereco.Cidade}"
+                                : "Não Informado")
+                        </li>
+
+                        <li class="list-group-item"><strong>Data de Fundação:</strong> @Model.DataFundacao.ToShortDateString()</li>
+                        <li class="list-group-item"><strong>Data de Filição à Federação:</strong> @(Model.DataFiliacaoFederacao?.ToShortDateString() ?? "Não Informada")</li>
+                        <li class="list-group-item"><strong>Data de Registro no MTE:</strong> @(Model.DataRegistroMTE?.ToShortDateString() ?? "Não Informada")</li>
+                        <li class="list-group-item"><strong>Número de Registro MTE:</strong> @(Model.NumeroRegistroMTE ?? "Não Informado")</li>
+                        <li class="list-group-item"><strong>Data de Registro no Cartório:</strong> @(Model.DataRegistroCartorio?.ToShortDateString() ?? "Não Informada")</li>
+                        <li class="list-group-item"><strong>Extensão da Base:</strong> @(Model.ExtensaoBase ?? "Não Informada")</li>
+                        <li class="list-group-item">
+                            <strong>Logo:</strong>
+                            @if (!string.IsNullOrEmpty(Model.Logo))
+                            {
+                                <div>
+                                    <img src="@Model.Logo" alt="Logo do Sindicato" class="img-fluid" style="max-width: 150px;" />
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-muted">Logo não informada</p>
+                            }
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <!-- Card para chapa eleita -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0"><i class="bi bi-people-fill me-2"></i> Chapa Eleita</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li class="list-group-item"><strong>Nome da Chapa:</strong> @(Model.ChapaEleita?.NomeChapa ?? "Não Informada")</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card para associados -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-person-check-fill me-2"></i> Associados</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.Associados != null && Model.Associados.Any())
+                    {
+                        <ul class="list-group">
+                            @foreach (var associado in Model.Associados)
+                            {
+                                <li class="list-group-item">@associado.Nome</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Nenhum associado registrado.</p>
+                    }
+                </div>
+            </div>
+
+            <!-- Card para contatos -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-telephone-fill me-2"></i> Contatos</h5>
+                </div>
+                <div class="card-body">
+                    @* @if (Model.Contatos != null && Model.Contatos.Any())
+                    {
+                        <ul class="list-group">
+                            @foreach (var contato in Model.Contatos)
+                            {
+                                <li class="list-group-item">@contato.Valor</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Nenhum contato cadastrado.</p>
+                    }
+                </div> *@
+            </div>
+        </div>
+    </div>
+
+    <!-- Ações do usuário -->
+    <div class="d-flex justify-content-between mt-4">
+        <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left-circle me-2"></i> Voltar para a Lista</a>
+        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-warning"><i class="bi bi-pencil-square me-2"></i> Editar</a>
+        <a href="@Url.Action("Delete", new { id = Model.Id })" class="btn btn-danger"><i class="bi bi-trash me-2"></i> Excluir</a>
+    </div>
+</div>

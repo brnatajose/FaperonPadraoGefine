@@ -1,0 +1,102 @@
+﻿@model Relatorio
+
+@{
+    ViewData["Title"] = "Criar Relatório Dinâmico";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Criar">
+    <div class="form-group">
+        <label>Entidade</label>
+        <select id="entity-select" class="form-control">
+            <option value="">Selecione uma entidade</option>
+            @foreach (var entity in ViewBag.Entities)
+            {
+                <option value="@entity.Name">@entity.DisplayName</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Colunas</label>
+        <div id="properties-container" class="border p-3" style="display:none;">
+            <div id="available-properties" class="mb-3"></div>
+            <button type="button" id="add-all" class="btn btn-sm btn-secondary">Selecionar Todas</button>
+            <div id="selected-properties" class="mt-3"></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Salvar" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+
+    <input type="hidden" asp-for="Colunas" id="selected-columns" />
+</form>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#entity-select').change(function() {
+                var entityName = $(this).val();
+                if (!entityName) {
+                    $('#properties-container').hide();
+                    return;
+                }
+
+                $.get(`/api/metadata/properties/${entityName}`, function(properties) {
+                    var availableHtml = '<h5>Propriedades Disponíveis</h5><div class="row">';
+                    var selectedHtml = '<h5>Propriedades Selecionadas</h5><ul id="selected-list" class="list-group"></ul>';
+
+                    properties.forEach(function(prop) {
+                        availableHtml += `
+                            <div class="col-md-3 mb-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6 class="card-title">${prop.Name}</h6>
+                                        <p class="card-text text-muted small">${prop.Type}</p>
+                                        <button type="button" class="btn btn-sm btn-outline-primary add-prop" data-prop="${prop.Name}">Adicionar</button>
+                                    </div>
+                                </div>
+                            </div>`;
+                    });
+
+                    $('#available-properties').html(availableHtml + '</div>');
+                    $('#selected-properties').html(selectedHtml);
+                    $('#properties-container').show();
+                });
+            });
+
+            $(document).on('click', '.add-prop', function() {
+                var propName = $(this).data('prop');
+                if ($(`#selected-list li[data-prop="${propName}"]`).length === 0) {
+                    $('#selected-list').append(`
+                        <li class="list-group-item d-flex justify-content-between align-items-center" data-prop="${propName}">
+                            ${propName}
+                            <button type="button" class="btn btn-sm btn-outline-danger remove-prop">&times;</button>
+                        </li>`);
+                    updateHiddenField();
+                }
+            });
+
+            $(document).on('click', '.remove-prop', function() {
+                $(this).closest('li').remove();
+                updateHiddenField();
+            });
+
+            $('#add-all').click(function() {
+                $('.add-prop').each(function() {
+                    $(this).trigger('click');
+                });
+            });
+
+            function updateHiddenField() {
+                var columns = $('#selected-list li').map(function() {
+                    return $(this).data('prop');
+                }).get();
+                $('#selected-columns').val(columns.join(','));
+            }
+        });
+    </script>
+}

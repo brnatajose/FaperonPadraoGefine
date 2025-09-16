@@ -1,0 +1,36 @@
+﻿@model Relatorio
+
+@{
+    ViewData["Title"] = "Detalhes do Relatório";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <h4>@Model.Nome</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Descrição:</dt>
+        <dd class="col-sm-10">@Model.Descricao</dd>
+
+        <dt class="col-sm-2">Formato:</dt>
+        <dd class="col-sm-10">@Model.Formato</dd>
+
+        <dt class="col-sm-2">Criado por:</dt>
+        <dd class="col-sm-10">@Model.UsuarioCriacao</dd>
+
+        <dt class="col-sm-2">Data criação:</dt>
+        <dd class="col-sm-10">@Model.DataCriacao.Value.ToString("dd/MM/yyyy HH:mm")</dd>
+
+        @if (Model?.DataAtualizacao != null)
+        {
+            <dt class="col-sm-2">Última atualização:</dt>
+            <dd class="col-sm-10">@Model.DataAtualizacao.Value.ToString("dd/MM/yyyy HH:mm")</dd>
+        }
+    </dl>
+</div>
+<div>
+    <a asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Gerar" asp-route-id="@Model.Id" class="btn btn-success">Gerar Relatório</a>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</div>

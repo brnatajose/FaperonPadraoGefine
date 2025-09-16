@@ -1,0 +1,59 @@
+﻿@model Core.Entities.ContaBancaria
+
+@{
+    ViewData["Title"] = "Excluir Conta Bancária";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4 py-3">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3">Excluir Conta Bancária</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index">Contas Bancárias</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Excluir</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Atenção!</h5>
+                <p class="mb-0">Você está prestes a excluir permanentemente esta conta bancária. Esta ação não pode ser desfeita.</p>
+            </div>
+
+            <h4 class="mt-4 mb-3">Detalhes da Conta</h4>
+
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descricao)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Descricao)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Banco)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Banco)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Agencia)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Agencia)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NumeroConta)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.NumeroConta)</dd>
+            </dl>
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i> Voltar
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash-alt me-1"></i> Confirmar Exclusão
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

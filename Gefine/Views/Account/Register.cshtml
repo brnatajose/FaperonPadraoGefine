@@ -1,0 +1,120 @@
+﻿@using Core.Enums
+@using Web.ViewModels
+@model RegisterViewModel;
+
+@{
+    ViewData["Title"] = "Cadastro de Usuário";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="account-container">
+    <div class="account-box">
+        <div class="text-center mb-4">
+            <h2>Cadastro de Usuário</h2>
+            <p class="text-muted">Preencha os dados para cadastrar um usuário</p>
+        </div>
+
+        <form asp-action="Register" method="post" class="needs-validation" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <!-- Dados Pessoais -->
+            <div class="mb-3">
+                <label asp-for="NomeCompleto" class="form-label">Nome Completo</label>
+                <input asp-for="NomeCompleto" class="form-control" required />
+                <span asp-validation-for="NomeCompleto" class="text-danger"></span>
+            </div>
+
+            <!-- Dados de Acesso -->
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">E-mail</label>
+                <input asp-for="Email" type="email" class="form-control" required />
+                <span asp-validation-for="Email" class="text-danger"></span>
+                <small class="form-text text-muted">Será usado para login</small>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Password" class="form-label">Senha</label>
+                    <input asp-for="Password" type="password" class="form-control" required />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">Confirme a Senha</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" required />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- Informações Adicionais -->
+            <div class="mb-3">
+                <label asp-for="SindicatoId" class="form-label">Sindicato</label>
+                <select asp-for="SindicatoId" asp-items="@(ViewBag.Sindicatos as List<SelectListItem>)" class="form-select" required>
+                    <option value="">Selecione um sindicato</option>
+                </select>
+                <span asp-validation-for="SindicatoId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TipoUsuario" class="form-label">Tipo de Usuário</label>
+                <select asp-for="TipoUsuario" asp-items="Html.GetEnumSelectList<TipoUsuario>()" class="form-select" required>
+                    <option value="">Selecione o tipo</option>
+                </select>
+                <span asp-validation-for="TipoUsuario" class="text-danger"></span>
+            </div>
+
+
+
+            <button type="submit" class="btn btn-primary w-100 py-2 mb-3">
+                <i class="fas fa-user-plus me-2"></i>Cadastrar Usuário
+            </button>   
+        </form>
+    </div>
+</div>
+
+
+
+@section Styles {
+    <style>
+        .account-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .account-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .form-check-label a {
+            color: var(--bs-primary);
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Validação do formulário
+        (function () {
+            'use strict'
+
+            const forms = document.querySelectorAll('.needs-validation')
+
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+}

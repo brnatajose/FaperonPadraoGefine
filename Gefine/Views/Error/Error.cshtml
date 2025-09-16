@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Erro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="error-container">
+                <h1 class="error-code">@ViewBag.ErrorCode</h1>
+                <h2 class="error-message">@ViewBag.ErrorMessage</h2>
+
+                <div class="error-details mt-4">
+                    <p>Desculpe, ocorreu um erro ao processar sua requisição.</p>
+
+                    @if (ViewBag.StackTrace != null)
+                    {
+                        <div class="alert alert-danger mt-3 text-start">
+                            <h5>Detalhes do erro (apenas em desenvolvimento):</h5>
+                            <pre>@ViewBag.StackTrace</pre>
+                        </div>
+                    }
+
+                    <div class="mt-4">
+                        <a href="/" class="btn btn-primary">
+                            <i class="fas fa-home"></i> Voltar para a página inicial
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .error-container {
+        padding: 2rem;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .error-code {
+        font-size: 5rem;
+        color: #dc3545;
+        font-weight: bold;
+    }
+
+    .error-message {
+        font-size: 2rem;
+        color: #343a40;
+    }
+</style>

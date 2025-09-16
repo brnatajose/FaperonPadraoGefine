@@ -1,0 +1,43 @@
+﻿@model List<Core.Entities.Usuario>
+
+@{
+    ViewData["Title"] = "Usuários";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Usuários Cadastrados</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Sindicato</th>
+            <th>Tipo de Usuário</th>
+            <th>Ações</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.NomeCompleto</td>
+                <td>@user.Email</td>
+                <td>@user.Sindicato.Nome</td>
+                <td>@user.TipoUsuario.ToString()</td>
+                <td>
+                    <div class="d-flex justify-content-end gap-2">
+                       
+                        <a asp-action="EditUser" asp-route-id="@user.Id" class="btn btn-sm btn-outline-secondary" title="Editar">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-sm btn-outline-danger" title="Excluir">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                                </td>
+            </tr>
+        }
+    </tbody>
+</table>

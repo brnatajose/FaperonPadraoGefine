@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Requisição Inválida";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="error-container text-center">
+    <div class="error-content">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-circle fa-5x text-info"></i>
+        </div>
+        <h1 class="error-title">400</h1>
+        <h2 class="error-subtitle">Requisição Inválida</h2>
+        <p class="error-message">
+            O servidor não pode processar a requisição devido a um erro do cliente.<br>
+            Verifique os dados enviados e tente novamente.
+        </p>
+        <div class="error-actions mt-4">
+            <a href="/" class="btn btn-primary btn-lg mr-3">
+                <i class="fas fa-home"></i> Página Inicial
+            </a>
+            <button onclick="history.back()" class="btn btn-outline-info btn-lg">
+                <i class="fas fa-undo"></i> Corrigir e Tentar Novamente
+            </button>
+        </div>
+    </div>
+</div>

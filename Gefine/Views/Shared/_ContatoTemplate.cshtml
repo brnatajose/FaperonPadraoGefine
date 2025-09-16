@@ -1,0 +1,44 @@
+﻿@using Core.Enums
+@model Core.Entities.Contato
+@{
+    var index = ViewData["Index"] as int? ?? 0; // Default to 0 if null
+    var sindicatoId = ViewData["SindicatoId"] as Guid? ?? Guid.Empty;
+}
+
+<div class="contato-item row mb-3 g-3 align-items-end">
+    <input type="hidden" name="contatos[@index].Id" value="00000000-0000-0000-0000-000000000000" />
+    <input type="hidden" name="contatos[@index].TipoEntidade" value="@TipoEntidade.Sindicato" />
+    <input type="hidden" name="contatos[@index].EntidadeId" value="@sindicatoId" />
+
+    <div class="col-md-3">
+        <label class="form-label">Tipo de Contato *</label>
+        <select name="contatos[@index].Tipo" class="form-select">
+            @foreach (var item in Html.GetEnumSelectList<TipoContato>())
+            {
+                <option value="@item.Value">@item.Text</option>
+            }
+        </select>
+        <span class="text-danger small" data-valmsg-for="contatos[@index].Tipo" data-valmsg-replace="true"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Valor *</label>
+        <input name="contatos[@index].Valor" class="form-control"
+               maxlength="100"
+               required />
+        <span class="text-danger small" data-valmsg-for="contatos[@index].Valor" data-valmsg-replace="true"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Descrição</label>
+        <input name="contatos[@index].Descricao" class="form-control"
+               maxlength="200" />
+        <span class="text-danger small" data-valmsg-for="contatos[@index].Descricao" data-valmsg-replace="true"></span>
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="button" class="btn btn-outline-danger btn-remover-contato">
+            <i class="bi bi-trash"></i> Remover
+        </button>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+﻿@using Web.Helpers
+@model Core.Entities.ContaBancaria
+
+@{
+    ViewData["Title"] = "Detalhes da Conta Bancária";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid px-4 py-3">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3">Detalhes da Conta Bancária</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index">Contas Bancárias</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Detalhes</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descricao)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Descricao)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TipoConta)</dt>
+                <dd class="col-sm-9">@EnumHelper.GetEnumDescription(Model.TipoConta)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Banco)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Banco)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Agencia)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Agencia)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NumeroConta)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.NumeroConta)</dd>
+
+                <dt class="col-sm-3">Vinculado a</dt>
+                <dd class="col-sm-9">@Model.Sindicato?.Nome</dd>
+            </dl>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Voltar
+                </a>
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                        <i class="fas fa-edit me-1"></i> Editar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

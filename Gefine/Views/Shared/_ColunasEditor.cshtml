@@ -1,0 +1,38 @@
+﻿@model List<string>
+
+<div class="form-group">
+    <label>Colunas</label>
+    <div id="colunas-container">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            <div class="input-group mb-2">
+                <input type="text" name="Colunas" value="@Model[i]" class="form-control" />
+                <div class="input-group-append">
+                    <button type="button" class="btn btn-danger remove-coluna">Remover</button>
+                </div>
+            </div>
+        }
+    </div>
+    <button type="button" id="add-coluna" class="btn btn-secondary">Adicionar Coluna</button>
+</div>
+
+<script>
+    document.getElementById('add-coluna').addEventListener('click', function() {
+        const container = document.getElementById('colunas-container');
+        const div = document.createElement('div');
+        div.className = 'input-group mb-2';
+        div.innerHTML = `
+            <input type="text" name="Colunas" class="form-control" />
+            <div class="input-group-append">
+                <button type="button" class="btn btn-danger remove-coluna">Remover</button>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('remove-coluna')) {
+            e.target.closest('.input-group').remove();
+        }
+    });
+</script>

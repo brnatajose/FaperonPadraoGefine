@@ -1,0 +1,1321 @@
+﻿@using Core.Enums
+@model Core.Entities.Associado
+
+@{
+    ViewData["Title"] = "Edição de Associado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Edição de Associado</h2>
+    <hr />
+
+    <form asp-action="Edit" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+        <input type="hidden" asp-for="Foto" />
+        <input type="hidden" asp-for="EnderecoId" />
+        <input type="hidden" asp-for="Id" />
+
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <!-- Campo hidden para TipoEntidade -->
+        <input type="hidden" name="Contatos[0].TipoEntidade" value="@TipoEntidade.Associado" />
+
+        <!-- Seção de Informações Pessoais -->
+        <fieldset class="border p-3 mb-4 rounded">
+            <legend class="w-auto px-2">Informações Pessoais</legend>
+
+            <div class="row">
+                <!-- Photo Column -->
+                <div class="col-md-2 mb-3">
+                    <div class="d-flex flex-column align-items-center">
+                        <!-- Photo Container -->
+                        <div class="mb-3 bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center"
+                             style="width: 120px; height: 120px;">
+                            @if (!string.IsNullOrEmpty(Model.Foto))
+                            {
+                                <img src="@Model.Foto" alt="Foto do Associado" class="rounded-circle"
+                                     style="width: 100%; height: 100%; object-fit: cover;">
+                            }
+                            else
+                            {
+                                <i class="bi bi-person-fill text-primary" style="font-size: 2rem;"></i>
+                            }
+                        </div>
+
+                        <!-- Photo Upload Controls -->
+                        <div class="w-100">
+                            <label class="form-label">Alterar Foto</label>
+                            <input type="file" name="fotoFile" class="form-control form-control-sm" accept="image/*" />
+
+                            @if (!string.IsNullOrEmpty(Model.Foto))
+                            {
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="removeFoto" name="removeFoto" value="true">
+                                    <label class="form-check-label" for="removeFoto">
+                                        Remover foto
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Form Column -->
+                <div class="col-md-10">
+                    <!-- First Row - Name, Email, CPF -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Nome" class="form-label">* Nome Completo</label>
+                            <input asp-for="Nome" class="form-control" required />
+                            <span asp-validation-for="Nome" class="text-danger"></span>
+                            <div class="invalid-feedback">Por favor, informe o nome completo.</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Email" class="form-label">* Email</label>
+                            <input asp-for="Email" class="form-control" required />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                            <div class="invalid-feedback">Por favor, informe o Email completo.</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Cpf" class="form-label">* CPF</label>
+                            <input asp-for="Cpf" class="form-control cpf-mask" required />
+                            <span asp-validation-for="Cpf" class="text-danger"></span>
+                            <div class="invalid-feedback">Por favor, informe um CPF válido.</div>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="DataNascimento" class="form-label">* Data de Nascimento</label>
+                            <input asp-for="DataNascimento" type="date" class="form-control" required />
+                            <span asp-validation-for="DataNascimento" class="text-danger"></span>
+                            <div class="invalid-feedback">Por favor, informe a data de nascimento.</div>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Genero" class="form-label">Gênero</label>
+                            <select asp-for="Genero" class="form-select">
+                                <option value="">Selecione</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Feminino">Feminino</option>
+                                <option value="Outro">Outro</option>
+                                <option value="Prefiro não informar">Prefiro não informar</option>
+                            </select>
+                            <span asp-validation-for="Genero" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Second Row - Personal Details -->
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label asp-for="EstadoCivil" class="form-label">Estado Civil</label>
+                            <select asp-for="EstadoCivil" class="form-select">
+                                <option value="">Selecione</option>
+                                <option value="Solteiro(a)">Solteiro(a)</option>
+                                <option value="Casado(a)">Casado(a)</option>
+                                <option value="Divorciado(a)">Divorciado(a)</option>
+                                <option value="Viúvo(a)">Viúvo(a)</option>
+                                <option value="Separado(a)">Separado(a)</option>
+                            </select>
+                            <span asp-validation-for="EstadoCivil" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label asp-for="Nacionalidade" class="form-label">Nacionalidade</label>
+                            <input asp-for="Nacionalidade" class="form-control" />
+                            <span asp-validation-for="Nacionalidade" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label asp-for="Rg" class="form-label">RG</label>
+                            <input asp-for="Rg" class="form-control" />
+                            <span asp-validation-for="Rg" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label asp-for="OrgaoExpedidor" class="form-label">Órgão Expedidor</label>
+                            <input asp-for="OrgaoExpedidor" class="form-control" />
+                            <span asp-validation-for="OrgaoExpedidor" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Naturalidade" class="form-label">Naturalidade</label>
+                    <input asp-for="Naturalidade" class="form-control" />
+                    <span asp-validation-for="Naturalidade" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="FiliacaoMaterna" class="form-label">Filiação Materna</label>
+                    <input asp-for="FiliacaoMaterna" class="form-control" />
+                    <span asp-validation-for="FiliacaoMaterna" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="FiliacaoPaterna" class="form-label">Filiação Paterna</label>
+                    <input asp-for="FiliacaoPaterna" class="form-control" />
+                    <span asp-validation-for="FiliacaoPaterna" class="text-danger"></span>
+                </div>
+            </div>
+
+        </fieldset>
+
+        <!-- Seção de Informações Profissionais -->
+        <fieldset class="border p-3 mb-4 rounded">
+            <legend class="w-auto px-2">Informações Profissionais</legend>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Profissao" class="form-label">Profissão</label>
+                    <input asp-for="Profissao" class="form-control" />
+                    <span asp-validation-for="Profissao" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="SindicatoId" class="form-label">* Sindicato</label>
+                    <select asp-for="SindicatoId" class="form-select" asp-items="ViewBag.SindicatoId" required>
+                        <option value="">Selecione um sindicato</option>
+                    </select>
+                    <span asp-validation-for="SindicatoId" class="text-danger"></span>
+                    <div class="invalid-feedback">Por favor, selecione um sindicato.</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="NumeroFiliacao" class="form-label">* Número de Filiação</label>
+                    <input asp-for="NumeroFiliacao" type="number" class="form-control" required />
+                    <span asp-validation-for="NumeroFiliacao" class="text-danger"></span>
+                    <div class="invalid-feedback">Por favor, informe o número de filiação.</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="DataFiliação" class="form-label">* Data de Filiação</label>
+                    <input asp-for="DataFiliação" type="date" class="form-control" required />
+                    <span asp-validation-for="DataFiliação" class="text-danger"></span>
+                    <div class="invalid-feedback">Por favor, informe a data de filiação.</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Status" class="form-label">* Status</label>
+                    <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<StatusAssociado>()" required></select>
+                    <span asp-validation-for="Status" class="text-danger"></span>
+                    <div class="invalid-feedback">Por favor, selecione o status.</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="form-check">
+                        <input asp-for="JaParticipouCapacitacoes" class="form-check-input" />
+                        <label asp-for="JaParticipouCapacitacoes" class="form-check-label">Já participou de capacitações?</label>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="form-check">
+                        <input asp-for="DesejaReceberEmail" class="form-check-input" />
+                        <label asp-for="DesejaReceberEmail" class="form-check-label">Deseja receber e-mails informativos?</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="QuaisCapacitacoes" class="form-label">Quais capacitações?</label>
+                <textarea asp-for="QuaisCapacitacoes" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="QuaisCapacitacoes" class="text-danger"></span>
+            </div>
+        </fieldset>
+
+        <!-- Seção de Endereço -->
+        <fieldset class="border p-3 mb-4 rounded">
+            <legend class="w-auto px-2">Endereço</legend>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Endereco.Cep" class="form-label">CEP</label>
+                    <div class="input-group">
+                        <input asp-for="Endereco.Cep" id="cep" class="form-control cep-mask" placeholder="00000-000" />
+                        <button type="button" id="btn-buscar-cep" class="btn btn-outline-secondary">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Endereco.Cep" class="text-danger"></span>
+                    <div class="invalid-feedback">Informe um CEP válido</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Endereco.Logradouro" class="form-label">* Logradouro</label>
+                    <input asp-for="Endereco.Logradouro" id="logradouro" class="form-control" required />
+                    <span asp-validation-for="Endereco.Logradouro" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-2 mb-3">
+                    <label asp-for="Endereco.Numero" class="form-label">* Número</label>
+                    <input asp-for="Endereco.Numero" class="form-control" required />
+                    <span asp-validation-for="Endereco.Numero" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Endereco.Complemento" class="form-label">Complemento</label>
+                    <input asp-for="Endereco.Complemento" class="form-control" />
+                    <span asp-validation-for="Endereco.Complemento" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Endereco.Bairro" class="form-label">* Bairro</label>
+                    <input asp-for="Endereco.Bairro" id="bairro" class="form-control" required />
+                    <span asp-validation-for="Endereco.Bairro" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Endereco.Cidade" class="form-label">* Cidade</label>
+                    <input asp-for="Endereco.Cidade" id="cidade" class="form-control" required />
+                    <span asp-validation-for="Endereco.Cidade" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-2 mb-3">
+                    <label asp-for="Endereco.Estado" class="form-label">* Estado</label>
+                    <input asp-for="Endereco.Estado" id="estado" class="form-control" maxlength="2" required />
+                    <span asp-validation-for="Endereco.Estado" class="text-danger"></span>
+                </div>
+            </div>
+        </fieldset>
+        <!-- Seção de Dependentes -->
+        <fieldset class="border p-3 mb-4 rounded">
+            <legend class="w-auto px-2">Dependentes</legend>
+
+            <div id="dependentes-container">
+                @if (Model.Dependentes?.Count > 0)
+                {
+                    @for (var i = 0; i < Model.Dependentes.Count; i++)
+                    {
+                        <div class="dependente-item row mb-3 g-3 align-items-end">
+                            <input type="hidden" name="Dependentes[@i].Id" value="@Model.Dependentes[i].Id" />
+                            <input type="hidden" name="Dependentes[@i].AssociadoId" value="@Model.Id" />
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">* Nome Completo</label>
+                                <input name="Dependentes[@i].Nome" class="form-control"
+                                       value="@Model.Dependentes[i].Nome" required />
+                                <span class="text-danger small" data-valmsg-for="Dependentes[@i].Nome" data-valmsg-replace="true"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">* Data de Nascimento</label>
+                                <input type="date" name="Dependentes[@i].DataNascimento" class="form-control"
+                                       value="@Model.Dependentes[i].DataNascimento.ToString("yyyy-MM-dd")" required />
+                                <span class="text-danger small" data-valmsg-for="Dependentes[@i].DataNascimento" data-valmsg-replace="true"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">* Relação Parental</label>
+                                <select name="Dependentes[@i].RelacaoParental" class="form-select"
+                                        asp-items="Html.GetEnumSelectList<RelacaoParental>()" required>
+                                </select>
+                                <span class="text-danger small" data-valmsg-for="Dependentes[@i].RelacaoParental" data-valmsg-replace="true"></span>
+                            </div>
+
+                            <div class="col-md-2 mb-3 d-flex align-items-end">
+                                <div class="form-check">
+                                    <input type="checkbox" name="Dependentes[@i].TrabalhaNaPropriedade"
+                                           class="form-check-input" value="true"
+                                           checked="@Model.Dependentes[i].TrabalhaNaPropriedade" />
+                                    <label class="form-check-label">Trabalha na propriedade?</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 text-end">
+                                <button type="button" class="btn btn-outline-danger btn-remover-dependente">
+                                    <i class="bi bi-trash"></i> Remover Dependente
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center py-4 empty-state">
+                        <i class="bi bi-people-fill text-muted" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-3 text-muted">Nenhum dependente cadastrado</h5>
+                        <p class="text-muted">Adicione um dependente para começar</p>
+                        <button type="button" id="btn-adicionar-primeiro-dependente" class="btn btn-primary mt-2">
+                            <i class="bi bi-plus-circle"></i> Adicionar Dependente
+                        </button>
+                    </div>
+                }
+            </div>
+
+            @if (Model.Dependentes?.Count > 0)
+            {
+                <div class="text-end mt-3">
+                    <button type="button" id="btn-adicionar-dependente" class="btn btn-outline-primary">
+                        <i class="bi bi-plus-circle"></i> Adicionar Dependente
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <!-- Seção de Propriedades Rurais -->
+        <fieldset class="border p-3 mb-4 rounded">
+            <legend class="w-auto px-2">Propriedades Rurais</legend>
+
+            <div id="propriedades-container">
+                @if (Model.Propriedades?.Count > 0)
+                {
+                    @for (var i = 0; i < Model.Propriedades.Count; i++)
+                    {
+                        <div class="propriedade-item border p-3 mb-3 rounded">
+                            <input type="hidden" name="Propriedades[@i].Id" value="@Model.Propriedades[i].Id" />
+                            <input type="hidden" name="Propriedades[@i].AssociadoId" value="@Model.Id" />
+                            <input type="hidden" name="Propriedades[@i].EnderecoId" value="@Model.Propriedades[i].EnderecoId" />
+
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">* Nome da Propriedade</label>
+                                    <input name="Propriedades[@i].NomePropriedade" class="form-control"
+                                           value="@Model.Propriedades[i].NomePropriedade" required />
+                                    <span class="text-danger small" data-valmsg-for="Propriedades[@i].NomePropriedade" data-valmsg-replace="true"></span>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">* Quantidade de Hectares</label>
+                                    <input type="number" step="0.01" name="Propriedades[@i].QuantidadeHectares" class="form-control"
+                                           value="@Model.Propriedades[i].QuantidadeHectares" required />
+                                    <span class="text-danger small" data-valmsg-for="Propriedades[@i].QuantidadeHectares" data-valmsg-replace="true"></span>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">* Município</label>
+                                    <input name="Propriedades[@i].Municipio" class="form-control"
+                                           value="@Model.Propriedades[i].Municipio" required />
+                                    <span class="text-danger small" data-valmsg-for="Propriedades[@i].Municipio" data-valmsg-replace="true"></span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">CCIR</label>
+                                    <input name="Propriedades[@i].Ccir" class="form-control"
+                                           value="@Model.Propriedades[i].Ccir" />
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">Matrícula</label>
+                                    <input name="Propriedades[@i].Matricula" class="form-control"
+                                           value="@Model.Propriedades[i].Matricula" />
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">Comarca</label>
+                                    <input name="Propriedades[@i].Comarca" class="form-control"
+                                           value="@Model.Propriedades[i].Comarca" />
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">Número INCRA</label>
+                                    <input name="Propriedades[@i].NumeroIncra" class="form-control"
+                                           value="@Model.Propriedades[i].NumeroIncra" />
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input type="checkbox" name="Propriedades[@i].PossuiFuncionarios"
+                                               class="form-check-input" value="true"
+                                               checked="@Model.Propriedades[i].PossuiFuncionarios" />
+                                        <label class="form-check-label">Possui funcionários?</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Endereço da Propriedade -->
+                            <fieldset class="border p-3 mb-3 rounded">
+                                <legend class="w-auto px-2">Endereço da Propriedade</legend>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">CEP</label>
+                                        <div class="input-group">
+                                            <input name="Propriedades[@i].Endereco.Cep" class="form-control cep-mask"
+                                                   value="@Model.Propriedades[i].Endereco?.Cep" placeholder="00000-000" />
+                                            <button type="button" class="btn btn-outline-secondary btn-buscar-cep-propriedade">
+                                                <i class="bi bi-search"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Logradouro</label>
+                                        <input name="Propriedades[@i].Endereco.Logradouro" class="form-control"
+                                               value="@Model.Propriedades[i].Endereco?.Logradouro" />
+                                    </div>
+
+                                    <div class="col-md-2 mb-3">
+                                        <label class="form-label">Número</label>
+                                        <input name="Propriedades[@i].Endereco.Numero" class="form-control"
+                                               value="@Model.Propriedades[i].Endereco?.Numero" />
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Complemento</label>
+                                        <input name="Propriedades[@i].Endereco.Complemento" class="form-control"
+                                               value="@Model.Propriedades[i].Endereco?.Complemento" />
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Bairro</label>
+                                        <input name="Propriedades[@i].Endereco.Bairro" class="form-control"
+                                               value="@Model.Propriedades[i].Endereco?.Bairro" />
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Cidade</label>
+                                        <input name="Propriedades[@i].Endereco.Cidade" class="form-control"
+                                               value="@Model.Propriedades[i].Endereco?.Cidade" />
+                                    </div>
+
+                                    <div class="col-md-2 mb-3">
+                                        <label class="form-label">Estado</label>
+                                        <input name="Propriedades[@i].Endereco.Estado" class="form-control" maxlength="2"
+                                               value="@Model.Propriedades[i].Endereco?.Estado" />
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Produtos Cultivados -->
+                            <fieldset class="border p-3 rounded">
+                                <legend class="w-auto px-2">Produtos Cultivados</legend>
+                                <div class="produtos-container" data-index="@i">
+                                    @if (Model.Propriedades[i].ProdutosCultivados?.Count > 0)
+                                    {
+                                        @for (var j = 0; j < Model.Propriedades[i].ProdutosCultivados.Count; j++)
+                                        {
+                                            <div class="produto-item row mb-3 g-3 align-items-end">
+                                                <input type="hidden" name="Propriedades[@i].ProdutosCultivados[@j].Id"
+                                                       value="@Model.Propriedades[i].ProdutosCultivados[j].Id" />
+                                                <input type="hidden" name="Propriedades[@i].ProdutosCultivados[@j].PropriedadeRuralId"
+                                                       value="@Model.Propriedades[i].Id" />
+
+                                                <div class="col-md-5">
+                                                    <label class="form-label">* Produto</label>
+                                                    <select name="Propriedades[@i].ProdutosCultivados[@j].ProdutoId" class="form-select" required>
+                                                        <option value="">Selecione um produto</option>
+                                                        @foreach (var produto in ViewBag.Produtos as List<Produto>)
+                                                        {
+                                                            <option value="@produto.Id"
+                                                                    selected="@(produto.Id == Model.Propriedades[i].ProdutosCultivados[j].ProdutoId)">
+                                                                @produto.Nome
+                                                            </option>
+                                                        }
+                                                    </select>
+                                                </div>
+
+                                                <div class="col-md-5">
+                                                    <label class="form-label">* Hectares Cultivados</label>
+                                                    <input type="number" step="0.01"
+                                                           name="Propriedades[@i].ProdutosCultivados[@j].QuantidadeDeHectares"
+                                                           class="form-control"
+                                                           value="@Model.Propriedades[i].ProdutosCultivados[j].QuantidadeDeHectares" required />
+                                                </div>
+
+                                                <div class="col-md-2 d-flex align-items-end">
+                                                    <button type="button" class="btn btn-outline-danger btn-remover-produto">
+                                                        <i class="bi bi-trash"></i> Remover
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="text-center py-2">
+                                            <p class="text-muted">Nenhum produto cadastrado</p>
+                                        </div>
+                                    }
+
+                                    <div class="text-end mt-3">
+                                        <button type="button" class="btn btn-outline-primary btn-adicionar-produto"
+                                                data-propriedade-index="@i">
+                                            <i class="bi bi-plus-circle"></i> Adicionar Produto
+                                        </button>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <div class="text-end mt-3">
+                                <button type="button" class="btn btn-outline-danger btn-remover-propriedade">
+                                    <i class="bi bi-trash"></i> Remover Propriedade
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center py-4 empty-state">
+                        <i class="bi bi-house-fill text-muted" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-3 text-muted">Nenhuma propriedade cadastrada</h5>
+                        <p class="text-muted">Adicione uma propriedade para começar</p>
+                        <button type="button" id="btn-adicionar-primeira-propriedade" class="btn btn-primary mt-2">
+                            <i class="bi bi-plus-circle"></i> Adicionar Propriedade
+                        </button>
+                    </div>
+                }
+            </div>
+
+            @if (Model.Propriedades?.Count > 0)
+            {
+                <div class="text-end mt-3">
+                    <button type="button" id="btn-adicionar-propriedade" class="btn btn-outline-primary">
+                        <i class="bi bi-plus-circle"></i> Adicionar Propriedade
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <!-- Seção de Contatos -->
+        <fieldset class="border p-3 mb-4 rounded">
+            <legend class="w-auto px-2">Contatos</legend>
+
+            <div id="contatos-container">
+                @if (Model.Contatos?.Count > 0)
+                {
+                    @for (var i = 0; i < Model.Contatos.Count; i++)
+                    {
+                        <div class="contato-item row mb-3 g-3 align-items-end">
+                            <input type="hidden" name="contatos[@i].Id" value="@Model.Contatos[i].Id" />
+                            <input type="hidden" name="contatos[@i].TipoEntidade" value="@TipoEntidade.Associado" />
+                            <input type="hidden" name="contatos[@i].EntidadeId" value="@Model.SindicatoId" />
+
+
+
+                            <div class="col-md-3">
+                                <label class="form-label">Tipo de Contato *</label>
+                                <select asp-for="Contatos[i].Tipo"
+                                        asp-items="Html.GetEnumSelectList<TipoContato>()"
+                                        class="form-select">
+                                </select>
+                                <span asp-validation-for="Contatos[i].Tipo" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Valor *</label>
+                                <input name="contatos[@i].Valor" class="form-control"
+                                       value="@Model.Contatos[i].Valor"
+                                       maxlength="100"
+                                       required />
+                                <span class="text-danger small" data-valmsg-for="contatos[@i].Valor" data-valmsg-replace="true"></span>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Descrição</label>
+                                <input name="contatos[@i].Descricao" class="form-control"
+                                       value="@Model.Contatos[i].Descricao"
+                                       maxlength="200" />
+                                <span class="text-danger small" data-valmsg-for="contatos[@i].Descricao" data-valmsg-replace="true"></span>
+                            </div>
+
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="button" class="btn btn-outline-danger btn-remover-contato">
+                                    <i class="bi bi-trash"></i> Remover
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <!-- Empty State -->
+                    <div class="text-center py-4 empty-state">
+                        <i class="bi bi-person-lines-fill text-muted" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-3 text-muted">Nenhum contato cadastrado</h5>
+                        <p class="text-muted">Adicione um contato para começar</p>
+                        <button type="button" id="btn-adicionar-primeiro-contato" class="btn btn-primary mt-2">
+                            <i class="bi bi-plus-circle"></i> Adicionar Contato
+                        </button>
+                    </div>
+                }
+            </div>
+
+            @if (Model.Contatos?.Count > 0)
+            {
+                <div class="text-end mt-3">
+                    <button type="button" id="btn-adicionar-contato" class="btn btn-outline-primary">
+                        <i class="bi bi-plus-circle"></i> Adicionar Contato
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <!-- Botões de Ação -->
+        <div class="d-flex justify-content-between mt-4">
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Voltar
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i> Salvar Associado
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        fieldset {
+            background-color: #f8fafc;
+        }
+
+        .contato-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #0d6efd;
+        }
+
+        .invalid-feedback {
+            display: none;
+        }
+
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .was-validated .form-control:invalid ~ .text-danger {
+            display: block;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $(document).ready(function() {
+            // =============================================
+            // CONSTANTS AND CONFIGURATION
+            // =============================================
+            const cepApiUrl = "https://viacep.com.br/ws/{cep}/json/";
+            const emptyStateHtml = `
+                <div class="text-center py-4 empty-state">
+                    <i class="bi bi-person-lines-fill text-muted" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-3 text-muted">Nenhum contato cadastrado</h5>
+                    <p class="text-muted">Adicione um contato para começar</p>
+                    <button type="button" id="btn-adicionar-primeiro-contato" class="btn btn-primary mt-2">
+                        <i class="bi bi-plus-circle"></i> Adicionar Contato
+                    </button>
+                </div>`;
+
+            // =============================================
+            // INITIALIZATION
+            // =============================================
+            function initialize() {
+                applyMasks();
+                setupFormValidation();
+                setupCEPHandling();
+                setupContactManagement();
+                updateContactInterface();
+            }
+
+            // =============================================
+            // FORM VALIDATION
+            // =============================================
+            function setupFormValidation() {
+                // Bootstrap validation
+                let forms = document.querySelectorAll('.needs-validation');
+                Array.prototype.slice.call(forms).forEach(function(form) {
+                    form.addEventListener('submit', function(event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+
+                // Dynamic validation for new contacts
+                $(document).on('input', '[name$=".Valor"]', function() {
+                    $(this).removeClass('is-invalid').toggleClass('is-valid', $(this).val().trim() !== '');
+                });
+            }
+
+            // =============================================
+            // INPUT MASKS
+            // =============================================
+            function applyMasks() {
+                $('.cpf-mask').mask('000.000.000-00');
+                $('.cep-mask').mask('00000-000');
+                $('.phone-mask').mask('(00) 00000-0000');
+            }
+
+            // =============================================
+            // CEP HANDLING
+            // =============================================
+            function setupCEPHandling() {
+                $('#cep').on('blur', handleCEP);
+                $('#btn-buscar-cep').on('click', handleCEP);
+
+                $('#cep').on('input', function() {
+                    $(this).removeClass('is-invalid is-valid');
+                });
+            }
+
+            function handleCEP() {
+                var cep = $('#cep').val().replace(/\D/g, '');
+
+                if (cep.length !== 8) {
+                    showAlert('CEP inválido. Deve conter 8 dígitos.', 'danger');
+                    $('#cep').addClass('is-invalid');
+                    return;
+                }
+
+                // Show loading state
+                $('#btn-buscar-cep').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Buscando...');
+                $('#btn-buscar-cep').prop('disabled', true);
+
+                fetch(cepApiUrl.replace('{cep}', cep))
+                    .then(response => {
+                        if (!response.ok) throw new Error('Erro na requisição');
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.erro) {
+                            throw new Error('CEP não encontrado');
+                        }
+
+                        // Fill address fields
+                        $('#logradouro').val(data.logradouro || '').trigger('change');
+                        $('#bairro').val(data.bairro || '').trigger('change');
+                        $('#cidade').val(data.localidade || '').trigger('change');
+                        $('#estado').val(data.uf || '').trigger('change');
+
+                        // Validate fields
+                        $('#cep').removeClass('is-invalid').addClass('is-valid');
+                        $('#Endereco_Numero').focus();
+
+                        showAlert('CEP encontrado com sucesso!', 'success');
+                    })
+                    .catch(error => {
+                        console.error('Erro ao buscar CEP:', error);
+                        $('#cep').addClass('is-invalid');
+                        showAlert(error.message || 'Erro ao buscar CEP', 'danger');
+                    })
+                    .finally(() => {
+                        $('#btn-buscar-cep').html('<i class="bi bi-search"></i>');
+                        $('#btn-buscar-cep').prop('disabled', false);
+                    });
+            }
+
+            // =============================================
+            // CONTACT MANAGEMENT
+            // =============================================
+              function setupContactManagement() {
+                $(document).on('click', '#btn-adicionar-contato, #btn-adicionar-primeiro-contato', addNewContact);
+                $(document).on('click', '.btn-remover-contato', function() {
+                    removeContact($(this).closest('.contato-item'));
+                });
+            }
+
+        function addNewContact() {
+            const index = $('#contatos-container .contato-item').length;
+            const template = `
+                <div class="contato-item row mb-3 g-3 align-items-end">
+                    <input type="hidden" name="contatos[${index}].Id" value="00000000-0000-0000-0000-000000000000" />
+                    <input type="hidden" name="contatos[${index}].TipoEntidade" value="@TipoEntidade.Sindicato" />
+
+                    <div class="col-md-3">
+                        <select name="contatos[${index}].Tipo" class="form-select">
+        @foreach (var item in Enum.GetValues(typeof(TipoContato)))
+        {
+                                        <option value="@item">@item</option>
+        }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input name="contatos[${index}].Valor" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-3">
+                        <input name="contatos[${index}].Descricao" class="form-control" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-outline-danger btn-remover-contato">
+                            <i class="bi bi-trash"></i> Remover
+                        </button>
+                    </div>
+                </div>`;
+
+            $('#contatos-container').append(template);
+            reindexContacts();
+        }
+            function getContactTemplate(index) {
+                    const sindicatoId = '@Model.SindicatoId';
+
+                return `
+                    <div class="contato-item row mb-3 g-3 align-items-end">
+                        <input type="hidden" name="Contatos[${index}].TipoEntidade" value="@TipoEntidade.Sindicato" />
+                        <input type="hidden" name="Contatos[${index}].SindicatoId" value="${sindicatoId}" />
+                          <input type="hidden" name="Contatos[${index}].EntidadeId" value="${sindicatoId}" />
+
+
+                        <div class="col-md-3">
+                            <label class="form-label">Tipo de Contato</label>
+                            <select name="Contatos[${index}].Tipo" class="form-select">
+        @foreach (var value in Enum.GetValues(typeof(TipoContato)))
+        {
+                                            <option value="@value">@((TipoContato)value)</option>
+        }
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Valor</label>
+                            <input name="Contatos[${index}].Valor" class="form-control" required />
+                            <div class="invalid-feedback">Campo obrigatório</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Descrição</label>
+                            <input name="Contatos[${index}].Descricao" class="form-control" />
+                        </div>
+
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-outline-danger btn-remover-contato">
+                                <i class="bi bi-trash"></i> Remover
+                            </button>
+                        </div>
+                    </div>`;
+            }
+
+            function removeContact($contactItem) {
+                $contactItem.remove();
+                reindexContacts();
+                updateContactInterface();
+            }
+
+            function reindexContacts() {
+                $('#contatos-container .contato-item').each(function(index) {
+                    $(this).find('input, select').each(function() {
+                        const name = $(this).attr('name')?.replace(/\[\d+\]/, `[${index}]`);
+                        if (name) $(this).attr('name', name);
+                    });
+                });
+            }
+
+            function updateContactInterface() {
+                const $container = $('#contatos-container');
+                const $contacts = $container.find('.contato-item');
+
+                if ($contacts.length === 0) {
+                    $container.html(emptyStateHtml);
+                }
+                else if ($('#btn-adicionar-contato').length === 0) {
+                    $('<div class="text-end mt-3">' +
+                      '<button type="button" id="btn-adicionar-contato" class="btn btn-outline-primary">' +
+                      '<i class="bi bi-plus-circle"></i> Adicionar Contato</button></div>')
+                      .appendTo('fieldset');
+                }
+            }
+
+            // =============================================
+            // UTILITY FUNCTIONS
+            // =============================================
+            function showAlert(message, type) {
+                $('.cep-alert').remove();
+
+                const alertHtml = `
+                    <div class="alert alert-${type} mt-2 cep-alert alert-dismissible fade show">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>`;
+
+                $('#cep').closest('.row').after(alertHtml);
+
+                setTimeout(() => {
+                    $('.cep-alert').alert('close');
+                }, 5000);
+            }
+
+            // Start everything
+            initialize();
+                    // Gerenciamento de Dependentes
+        function setupDependenteManagement() {
+            $(document).on('click', '#btn-adicionar-dependente, #btn-adicionar-primeiro-dependente', addNewDependente);
+            $(document).on('click', '.btn-remover-dependente', function() {
+                removeDependente($(this).closest('.dependente-item'));
+            });
+        }
+
+        function addNewDependente() {
+            const index = $('#dependentes-container .dependente-item').length;
+            const template = `
+                <div class="dependente-item row mb-3 g-3 align-items-end">
+                    <input type="hidden" name="Dependentes[${index}].Id" value="00000000-0000-0000-0000-000000000000" />
+                    <input type="hidden" name="Dependentes[${index}].AssociadoId" value="@Model.Id" />
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">* Nome Completo</label>
+                        <input name="Dependentes[${index}].Nome" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">* Data de Nascimento</label>
+                        <input type="date" name="Dependentes[${index}].DataNascimento" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">* Relação Parental</label>
+                        <select name="Dependentes[${index}].RelacaoParental" class="form-select" required>
+        @foreach (var item in Html.GetEnumSelectList<RelacaoParental>())
+        {
+                                    <option value="@item.Value">@item.Text</option>
+        }
+                        </select>
+                    </div>
+
+                    <div class="col-md-2 mb-3 d-flex align-items-end">
+                        <div class="form-check">
+                            <input type="checkbox" name="Dependentes[${index}].TrabalhaNaPropriedade"
+                                   class="form-check-input" value="true" />
+                            <label class="form-check-label">Trabalha na propriedade?</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 text-end">
+                        <button type="button" class="btn btn-outline-danger btn-remover-dependente">
+                            <i class="bi bi-trash"></i> Remover Dependente
+                        </button>
+                    </div>
+                </div>`;
+
+            $('#dependentes-container').append(template);
+            updateDependenteInterface();
+        }
+
+        function removeDependente($dependenteItem) {
+            $dependenteItem.remove();
+            updateDependenteInterface();
+        }
+
+        function updateDependenteInterface() {
+            const $container = $('#dependentes-container');
+            const $dependentes = $container.find('.dependente-item');
+
+            if ($dependentes.length === 0) {
+                $container.html(`
+                    <div class="text-center py-4 empty-state">
+                        <i class="bi bi-people-fill text-muted" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-3 text-muted">Nenhum dependente cadastrado</h5>
+                        <p class="text-muted">Adicione um dependente para começar</p>
+                        <button type="button" id="btn-adicionar-primeiro-dependente" class="btn btn-primary mt-2">
+                            <i class="bi bi-plus-circle"></i> Adicionar Dependente
+                        </button>
+                    </div>
+                `);
+            }
+            else if ($('#btn-adicionar-dependente').length === 0) {
+                $('<div class="text-end mt-3">' +
+                  '<button type="button" id="btn-adicionar-dependente" class="btn btn-outline-primary">' +
+                  '<i class="bi bi-plus-circle"></i> Adicionar Dependente</button></div>')
+                  .insertAfter($container);
+            }
+        }
+
+        // Gerenciamento de Propriedades
+        function setupPropriedadeManagement() {
+            $(document).on('click', '#btn-adicionar-propriedade, #btn-adicionar-primeira-propriedade', addNewPropriedade);
+            $(document).on('click', '.btn-remover-propriedade', function() {
+                removePropriedade($(this).closest('.propriedade-item'));
+            });
+            $(document).on('click', '.btn-adicionar-produto', function() {
+                const propriedadeIndex = $(this).data('propriedade-index');
+                addNewProduto(propriedadeIndex);
+            });
+            $(document).on('click', '.btn-remover-produto', function() {
+                $(this).closest('.produto-item').remove();
+            });
+            $(document).on('click', '.btn-buscar-cep-propriedade', function() {
+                handleCepPropriedade($(this));
+            });
+        }
+
+        function addNewPropriedade() {
+            const index = $('#propriedades-container .propriedade-item').length;
+            const template = `
+                <div class="propriedade-item border p-3 mb-3 rounded">
+                    <input type="hidden" name="Propriedades[${index}].Id" value="00000000-0000-0000-0000-000000000000" />
+                    <input type="hidden" name="Propriedades[${index}].AssociadoId" value="@Model.Id" />
+                    <input type="hidden" name="Propriedades[${index}].EnderecoId" value="00000000-0000-0000-0000-000000000000" />
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">* Nome da Propriedade</label>
+                            <input name="Propriedades[${index}].NomePropriedade" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">* Quantidade de Hectares</label>
+                            <input type="number" step="0.01" name="Propriedades[${index}].QuantidadeHectares" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">* Município</label>
+                            <input name="Propriedades[${index}].Municipio" class="form-control" required />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">CCIR</label>
+                            <input name="Propriedades[${index}].Ccir" class="form-control" />
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Matrícula</label>
+                            <input name="Propriedades[${index}].Matricula" class="form-control" />
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Comarca</label>
+                            <input name="Propriedades[${index}].Comarca" class="form-control" />
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Número INCRA</label>
+                            <input name="Propriedades[${index}].NumeroIncra" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input type="checkbox" name="Propriedades[${index}].PossuiFuncionarios"
+                                       class="form-check-input" value="true" />
+                                <label class="form-check-label">Possui funcionários?</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Endereço da Propriedade -->
+                    <fieldset class="border p-3 mb-3 rounded">
+                        <legend class="w-auto px-2">Endereço da Propriedade</legend>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label">CEP</label>
+                                <div class="input-group">
+                                    <input name="Propriedades[${index}].Endereco.Cep" class="form-control cep-mask" placeholder="00000-000" />
+                                    <button type="button" class="btn btn-outline-secondary btn-buscar-cep-propriedade">
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Logradouro</label>
+                                <input name="Propriedades[${index}].Endereco.Logradouro" class="form-control" />
+                            </div>
+
+                            <div class="col-md-2 mb-3">
+                                <label class="form-label">Número</label>
+                                <input name="Propriedades[${index}].Endereco.Numero" class="form-control" />
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Complemento</label>
+                                <input name="Propriedades[${index}].Endereco.Complemento" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Bairro</label>
+                                <input name="Propriedades[${index}].Endereco.Bairro" class="form-control" />
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Cidade</label>
+                                <input name="Propriedades[${index}].Endereco.Cidade" class="form-control" />
+                            </div>
+
+                            <div class="col-md-2 mb-3">
+                                <label class="form-label">Estado</label>
+                                <input name="Propriedades[${index}].Endereco.Estado" class="form-control" maxlength="2" />
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Produtos Cultivados -->
+                    <fieldset class="border p-3 rounded">
+                        <legend class="w-auto px-2">Produtos Cultivados</legend>
+                        <div class="produtos-container" data-index="${index}">
+                            <div class="text-center py-2">
+                                <p class="text-muted">Nenhum produto cadastrado</p>
+                            </div>
+
+                            <div class="text-end mt-3">
+                                <button type="button" class="btn btn-outline-primary btn-adicionar-produto"
+                                        data-propriedade-index="${index}">
+                                    <i class="bi bi-plus-circle"></i> Adicionar Produto
+                                </button>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="text-end mt-3">
+                        <button type="button" class="btn btn-outline-danger btn-remover-propriedade">
+                            <i class="bi bi-trash"></i> Remover Propriedade
+                        </button>
+                    </div>
+                </div>`;
+
+            $('#propriedades-container').append(template);
+            updatePropriedadeInterface();
+        }
+
+        function addNewProduto(propriedadeIndex) {
+            const $container = $(`[data-index="${propriedadeIndex}"]`);
+            const index = $container.find('.produto-item').length;
+
+            const template = `
+                <div class="produto-item row mb-3 g-3 align-items-end">
+                    <input type="hidden" name="Propriedades[${propriedadeIndex}].ProdutosCultivados[${index}].Id"
+                           value="00000000-0000-0000-0000-000000000000" />
+                    <input type="hidden" name="Propriedades[${propriedadeIndex}].ProdutosCultivados[${index}].PropriedadeRuralId"
+                           value="00000000-0000-0000-0000-000000000000" />
+
+                    <div class="col-md-5">
+                        <label class="form-label">* Produto</label>
+                        <select name="Propriedades[${propriedadeIndex}].ProdutosCultivados[${index}].ProdutoId" class="form-select" required>
+                            <option value="">Selecione um produto</option>
+        @foreach (var produto in ViewBag.Produtos as List<Produto>)
+        {
+                                    <option value="@produto.Id">@produto.Nome</option>
+        }
+                        </select>
+                    </div>
+
+                    <div class="col-md-5">
+                        <label class="form-label">* Hectares Cultivados</label>
+                        <input type="number" step="0.01"
+                               name="Propriedades[${propriedadeIndex}].ProdutosCultivados[${index}].QuantidadeDeHectares"
+                               class="form-control" required />
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="button" class="btn btn-outline-danger btn-remover-produto">
+                            <i class="bi bi-trash"></i> Remover
+                        </button>
+                    </div>
+                </div>`;
+
+            // Remove a mensagem "Nenhum produto cadastrado" se existir
+            $container.find('.text-center').remove();
+
+            // Adiciona antes do botão "Adicionar Produto"
+            $container.find('.btn-adicionar-produto').before(template);
+        }
+
+        function removePropriedade($propriedadeItem) {
+            $propriedadeItem.remove();
+            updatePropriedadeInterface();
+        }
+
+        function updatePropriedadeInterface() {
+            const $container = $('#propriedades-container');
+            const $propriedades = $container.find('.propriedade-item');
+
+            if ($propriedades.length === 0) {
+                $container.html(`
+                    <div class="text-center py-4 empty-state">
+                        <i class="bi bi-house-fill text-muted" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-3 text-muted">Nenhuma propriedade cadastrada</h5>
+                        <p class="text-muted">Adicione uma propriedade para começar</p>
+                        <button type="button" id="btn-adicionar-primeira-propriedade" class="btn btn-primary mt-2">
+                            <i class="bi bi-plus-circle"></i> Adicionar Propriedade
+                        </button>
+                    </div>
+                `);
+            }
+            else if ($('#btn-adicionar-propriedade').length === 0) {
+                $('<div class="text-end mt-3">' +
+                  '<button type="button" id="btn-adicionar-propriedade" class="btn btn-outline-primary">' +
+                  '<i class="bi bi-plus-circle"></i> Adicionar Propriedade</button></div>')
+                  .insertAfter($container);
+            }
+        }
+
+        function handleCepPropriedade($button) {
+            const $input = $button.prev('input');
+            const cep = $input.val().replace(/\D/g, '');
+
+            if (cep.length !== 8) {
+                showAlert('CEP inválido. Deve conter 8 dígitos.', 'danger');
+                $input.addClass('is-invalid');
+                return;
+            }
+
+            // Show loading state
+            $button.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
+            $button.prop('disabled', true);
+
+            fetch(`https://viacep.com.br/ws/${cep}/json/`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.erro) {
+                        throw new Error('CEP não encontrado');
+                    }
+
+                    const $propriedadeItem = $button.closest('.propriedade-item');
+
+                    $propriedadeItem.find('[name$=".Endereco.Logradouro"]').val(data.logradouro || '');
+                    $propriedadeItem.find('[name$=".Endereco.Bairro"]').val(data.bairro || '');
+                    $propriedadeItem.find('[name$=".Endereco.Cidade"]').val(data.localidade || '');
+                    $propriedadeItem.find('[name$=".Endereco.Estado"]').val(data.uf || '');
+
+                    $input.removeClass('is-invalid').addClass('is-valid');
+                    $propriedadeItem.find('[name$=".Endereco.Numero"]').focus();
+                })
+                .catch(error => {
+                    console.error('Erro ao buscar CEP:', error);
+                    $input.addClass('is-invalid');
+                    showAlert(error.message || 'Erro ao buscar CEP', 'danger');
+                })
+                .finally(() => {
+                    $button.html('<i class="bi bi-search"></i>');
+                    $button.prop('disabled', false);
+                });
+        }
+
+        // Atualize a função initialize para incluir os novos gerenciadores
+        function initialize() {
+            applyMasks();
+            setupFormValidation();
+            setupCEPHandling();
+            setupContactManagement();
+            setupDependenteManagement();
+            setupPropriedadeManagement();
+            updateContactInterface();
+            updateDependenteInterface();
+            updatePropriedadeInterface();
+        }
+        });
+    </script>
+}

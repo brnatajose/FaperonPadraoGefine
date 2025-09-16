@@ -1,0 +1,136 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="bg-content">
+    <div class="d-flex justify-content-center">
+        <main class="col-md-9 col-lg-10 p-4 main-content w-100">
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-sm-6 col-md-6 col-lg-3">
+                    <a asp-controller="Admin" asp-action="Index" class="dashboard-box text-center text-decoration-none">
+                        <img src="~/images/icon_adm.webp" alt="Administração" class="dashboard-image mb-2" />
+                        <span>Administração</span>
+                    </a>
+                </div>
+                <div class="col-6 col-sm-6 col-md-6 col-lg-3">
+                    <a asp-controller="Admin" asp-action="Financeiro" class="dashboard-box text-center text-decoration-none">
+                        <img src="~/images/icon_financeiro.webp" alt="Financeiro" class="dashboard-image mb-2" />
+                        <span>Financeiro</span>
+                    </a>
+                </div>
+                <div class="col-6 col-sm-6 col-md-6 col-lg-3">
+                    <a asp-controller="Relatorio" asp-action="index" class="dashboard-box text-center text-decoration-none">
+                        <img src="~/images/icon_report.webp" alt="Relatórios" class="dashboard-image mb-2" />
+                        <span>Relatórios</span>
+                    </a>
+                </div>
+                <div class="col-6 col-sm-6 col-md-6 col-lg-3">
+                    <a asp-controller="Admin" asp-action="Sistema" class="dashboard-box text-center text-decoration-none">
+                        <img src="~/images/icon_sistema.webp" alt="Configurações" class="dashboard-image mb-2" />
+                        <span>Configurações</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Menu mobile simplificado (footer) -->
+<div class="d-lg-none fixed-bottom bg-white p-2 shadow-lg border-top">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-3">
+                <a asp-controller="Perfil" asp-action="Index" class="btn btn-link text-dark p-1">
+                    <i class="bi bi-person-fill d-block mx-auto" style="font-size: 1.25rem;"></i>
+                    <small class="d-block">Perfil</small>
+                </a>
+            </div>
+            <div class="col-3">
+                <a asp-controller="Configuracoes" asp-action="Index" class="btn btn-link text-dark p-1">
+                    <i class="bi bi-gear-fill d-block mx-auto" style="font-size: 1.25rem;"></i>
+                    <small class="d-block">Config</small>
+                </a>
+            </div>
+            <div class="col-3">
+                <a href="#" class="btn btn-link text-dark" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu">
+                    <i class="bi bi-list d-block"></i>
+                    <small>Menu</small>
+                </a>
+            </div>
+            <div class="col-3">
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="btn btn-link text-dark p-1 w-100">
+                        <i class="bi bi-box-arrow-right d-block mx-auto" style="font-size: 1.25rem;"></i>
+                        <small class="d-block">Sair</small>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Offcanvas Menu para Mobile -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        @await Component.InvokeAsync("MenuLateral")
+    </div>
+</div>
+
+
+
+<!-- Seção de Acesso Rápido -->
+<div class="mt-5">
+    <h4 class="mb-3 text-center"><i class="bi bi-lightning-charge-fill"></i> Acesso Rápido</h4>
+
+    <div class="row g-3">
+        <!-- Coluna 1 -->
+        <div class="col-md-4">
+            <div class="list-group">
+                <a href="@Url.Action("Create", "Associado")" class="list-group-item list-group-item-action">
+                    <i class="bi bi-person-plus me-2"></i> Cadastrar Novo Associado
+                </a>
+                <a href="@Url.Action("Create", "Produto")" class="list-group-item list-group-item-action">
+                    <i class="bi bi-plus-circle me-2"></i> Adicionar Produto Agrícola
+                </a>
+                <a href="@Url.Action("Create", "Fornecedor")" class="list-group-item list-group-item-action">
+                    <i class="bi bi-truck me-2"></i> Cadastrar Novo Fornecedor
+                </a>
+            </div>
+        </div>
+
+        <!-- Coluna 2 -->
+        <div class="col-md-4">
+            <div class="list-group">
+                <a href="@Url.Action("Create", "ContaBancaria")" class="list-group-item list-group-item-action">
+                    <i class="bi bi-bank me-2"></i> Nova Conta Bancária
+                </a>
+                <a href="@Url.Action("Create", "Transacao")" class="list-group-item list-group-item-action">
+                    <i class="bi bi-cash-stack me-2"></i> Registrar Transação
+                </a>
+                <a href="@Url.Action("Index", "Relatorio")" class="list-group-item list-group-item-action">
+                    <i class="bi bi-file-earmark-bar-graph me-2"></i> Gerar Relatórios
+                </a>
+            </div>
+        </div>
+
+        <!-- Coluna 3 -->
+        <div class="col-md-4">
+            <div class="list-group">
+                <a href="@Url.Action("Create", "Usuario")" class="list-group-item list-group-item-action">
+                    <i class="bi bi-person-plus me-2"></i> Novo Usuário
+                </a>
+                <a href="@Url.Action("Manage", "Usuario")" class="list-group-item list-group-item-action">
+                    <i class="bi bi-shield-lock me-2"></i> Gerenciar Permissões
+                </a>
+                <a href="@Url.Action("Index", "Configuracoes")" class="list-group-item list-group-item-action">
+                    <i class="bi bi-gear me-2"></i> Configurações do Sistema
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

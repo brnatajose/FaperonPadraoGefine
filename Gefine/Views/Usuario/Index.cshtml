@@ -1,0 +1,35 @@
+﻿@using Core.Entities
+@model IEnumerable<Sindicato>
+
+@{
+    ViewData["Title"] = "Lista de Sindicatos";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+    <a href="@Url.Action("Create")" class="btn btn-primary mb-3">Novo Sindicato</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Cidade</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sindicato in Model)
+            {
+                <tr>
+                    <td>@sindicato.Nome</td>
+                    <td>@sindicato.Endereco.Cidade</td> 
+                    <td>
+                        <a href="@Url.Action("Details", new { id = sindicato.Id })" class="btn btn-info">Ver</a>
+                        <a href="@Url.Action("Edit", new { id = sindicato.Id })" class="btn btn-warning">Editar</a>
+                        <a href="@Url.Action("Delete", new { id = sindicato.Id })" class="btn btn-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
